@@ -74,7 +74,9 @@ canvas.sg{border:1px dashed var(--mu);border-radius:8px;touch-action:none;backgr
 @media(max-width:680px){.omo-arena{padding:14px}.omo-arena .omo-board{grid-template-columns:1fr 1fr}.omo-arena .omo-clockbox{grid-column:1/-1;grid-row:1;padding:12px}.omo-arena .omo-side{padding:14px 8px}.omo-team-controls{grid-template-columns:1fr}.omo-arena .omo-score{font-size:62px}}
 
 .omo-progress-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}.omo-progress-card{background:var(--c);border:1px solid var(--bd);border-radius:17px;padding:17px;box-shadow:0 5px 16px #0000000a}.omo-progress-head{display:flex;justify-content:space-between;gap:8px;align-items:center;font-size:16px}.omo-progress-percent{font-size:20px;color:var(--o);font-weight:800}.omo-muted,.omo-mini{font-size:12px;color:var(--mu);margin-top:7px}.omo-meter{height:9px;background:var(--bd);border-radius:99px;overflow:hidden;margin:14px 0 7px}.omo-meter i{display:block;height:100%;background:linear-gradient(90deg,#f36b05,#96317f);border-radius:99px}.omo-robot-tags{display:flex;gap:5px;flex-wrap:wrap;margin:13px 0}.omo-robot-tags span{font-size:10px;padding:5px 7px;border-radius:9px;font-weight:700}.omo-robot-tags .ok{background:#dcfce7;color:#166534}.omo-robot-tags .wait{background:#fef3c7;color:#92400e}
-.omo-team-admin{border:1px solid var(--bd);border-left:4px solid var(--o);border-radius:12px;padding:14px;margin-top:16px;background:var(--bg)}.omo-team-admin h4{margin:0 0 10px}.omo-team-admin small{display:block;color:var(--mu);margin-top:8px}</style><style>
+.omo-team-admin{border:1px solid var(--bd);border-left:4px solid var(--o);border-radius:12px;padding:14px;margin-top:16px;background:var(--bg)}.omo-team-admin h4{margin:0 0 10px}.omo-team-admin small{display:block;color:var(--mu);margin-top:8px}.ops-panel h3,.ops-item h3{margin-top:0}.ops-panel p{margin:5px 0 10px}.ops-note{color:var(--mu);font-size:13px}.ops-error{color:#d92d3a;font-weight:650}.ops-warning{color:#b36a00;font-weight:650}.ops-fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin:14px 0}.ops-fields label,.ops-block{display:flex;flex-direction:column;gap:5px;font-weight:600}.ops-fields input,.ops-fields select,.ops-block textarea{width:100%;box-sizing:border-box;min-width:0}.ops-block{margin-bottom:12px}.ops-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(420px,100%),1fr));gap:12px;align-items:start}.ops-cards .card{margin:0}.ops-item{border-left:4px solid var(--o);overflow-wrap:anywhere}.ops-item h3{margin:8px 0 2px}.ops-tag{display:inline-flex;align-items:center;background:var(--bg);border:1px solid var(--bd);border-radius:999px;padding:4px 9px;font-size:12px;font-weight:700}.ops-urgent{color:#bd2239}.ops-unread{color:var(--o)}.ops-copy{white-space:pre-wrap;margin:14px 0;line-height:1.55}.ops-link{text-decoration:none;display:inline-block}.ops-adminline{border-top:1px solid var(--bd);margin-top:12px;padding-top:10px;color:var(--mu);font-size:12px}.ops-adminline .top{margin-top:6px}.ops-dialog{width:min(690px,92vw);background:var(--c);color:var(--t);border:1px solid var(--bd);border-radius:16px;padding:22px;max-height:85vh;overflow:auto;box-sizing:border-box}.ops-dialog::backdrop{background:#10182b88}nav button[hidden]{display:none!important}
+
+</style><style>
 #calClassDialog::backdrop{background:rgba(15,23,42,.58)}
 #calClassDialog input,#calClassDialog select,#calClassDialog textarea{max-width:100%;box-sizing:border-box}
 </style>
@@ -1053,7 +1055,7 @@ draw=function(){omoRosterDraw();if(V!=='teams'||!U)return;const root=document.ge
 NAV.splice(1,0,['students','👥 Student Pre-Skilling']);
 const psList=()=>S.preStudents||(S.preStudents=[]);
 const psAdmin=k=>U&&(U.role==='admin'||(U.role==='lead'&&+U.trk===+k));
-const psView=p=>U&&(psAdmin(p.trk)||U.role==='observer'||(U.role==='trainer'&&p.tr===U.n));
+const psView=p=>U&&(psAdmin(p.trk)||U.role==='observer'||(omoTrainerEligible(U)&&p.tr===U.n));
 const psEdit=p=>!p.backout&&(psAdmin(p.trk)||(U.role==='trainer'&&p.tr===U.n));
 const psTeam=p=>undefined; // Student and team management are independent.
 const psDone=p=>p.sessions.filter(s=>s.status==='Completed').length;
@@ -1188,6 +1190,160 @@ function crSave(){const t=tm(crTeam);if(!t||t.arch||!psAdmin(t.trk))return toast
 function crPage(){const all=S.teams.filter(t=>!t.arch&&crVisible(t)&&(!TS||+t.trk===+TS)&&(!FB||t.br===FB));const t=all.find(t=>t.id===crTeam);const r=t?crRecord(t,crStage):{};const edit=t&&psAdmin(t.trk);const opt=(a,b)=>a.map(x=>`<option ${x===b?'selected':''}>${e(x)}</option>`).join('');const summary=crStages.map((s,i)=>{const eligible=all.filter(t=>i===0||crRecord(t,crStages[i-1]).qualification==='Qualified'||crRecord(t,s).status==='Participated');return `<div class="card k"><b>${eligible.length}</b><span>${s} ${i?'eligible / participated':'teams'}</span><p>${all.filter(t=>crRecord(t,s).status==='Participated').length} participated · ${all.filter(t=>(crRecord(t,s).awards||[]).some(a=>a!=='Participation Certificate')).length} award-winning teams${i<2?' · '+all.filter(t=>crRecord(t,s).qualification==='Qualified').length+' qualified':''}</p></div>`}).join('');return `<h2>Competition Results & Qualification</h2><div class="grid">${summary}</div><div class="card top"><select onchange="crTeam=this.value;draw()"><option value="">Select team</option>${all.map(x=>`<option value="${e(x.id)}" ${x.id===crTeam?'selected':''}>${e(x.name)} · ${e(x.br)} · Track ${x.trk}</option>`).join('')}</select><select onchange="crStage=this.value;draw()">${opt(crStages,crStage)}</select>${U.role==='admin'?'<button class="btn g" onclick="crAddAward()">Add award type</button>':''}</div>${t?`<div class="card"><h3>${e(t.name)} — ${crStage}</h3>${crStage!=='Regional'?`<p>Previous stage: ${e(crRecord(t,crStages[crStages.indexOf(crStage)-1]).qualification||'Not recorded')}</p>`:''}<fieldset ${edit?'':'disabled'} style="border:0;padding:0"><div class="top"><label>Event <input id="crEvent" value="${e(r.event||'')}"></label><label>Date <input type="date" id="crDate" value="${e(r.date||'')}"></label><label>Participation <select id="crStatus">${opt(['Not recorded','Registered','Participated','Withdrawn'],r.status||'Not recorded')}</select></label><label>Rank <input type="number" min="1" id="crRank" value="${e(r.rank||'')}"></label></div><h4>Awards (select multiple)</h4><div class="top">${crAwards().map(a=>`<label><input type="checkbox" class="crAward" value="${e(a)}" ${(r.awards||[]).includes(a)?'checked':''}> ${e(a)}</label>`).join('')}</div>${crStage!=='International'?`<label>Qualification to ${crStages[crStages.indexOf(crStage)+1]} <select id="crQual">${opt(['Pending','Qualified','Not qualified'],r.qualification||'Pending')}</select></label>`:''}<p><textarea id="crNotes" placeholder="Remarks / evidence">${e(r.notes||'')}</textarea></p></fieldset>${edit?'<button class="btn o" onclick="crSave()">Save result</button>':''}</div>`:''}<div class="card tw"><h3>Team progression</h3><table><tr><th>Team</th><th>Branch</th>${crStages.map(s=>`<th>${s}</th>`).join('')}</tr>${all.map(t=>`<tr><td>${e(t.name)}</td><td>${e(t.br)}</td>${crStages.map(s=>{const r=crRecord(t,s);return `<td>${e(r.status||'Not recorded')}${r.rank?' · Rank '+e(r.rank):''}<br>${e((r.awards||[]).join(', '))}<br>${e(r.qualification||'')}</td>`}).join('')}</tr>`).join('')}</table></div>`}
 NAV.push(['competitionresults','🏆 Results & Qualification']);
 const crOldDraw=draw;draw=function(){if(V==='competitionresults'&&U&&!U.mc){$('#m').innerHTML=crPage();return}return crOldDraw()};
+
+/* === December update: schedule imports, announcements and master resources === */
+const opsActive=()=>!!(U&&!U.mc&&U.st!=='Inactive');
+const opsAdmin=()=>opsActive()&&U.role==='admin';
+const opsStaff=()=>opsActive()&&['admin','lead','trainer'].includes(U.role);
+const opsNorm=x=>String(x??'').trim().toLowerCase().replace(/\s+/g,' ');
+const opsID=p=>p+'-'+(globalThis.crypto?.randomUUID?.()||Date.now().toString(36)+'-'+Math.random().toString(36).slice(2));
+const opsUserKey=u=>'user:'+opsNorm(u.un||u.n);
+const opsStamp=()=>new Date().toISOString();
+const opsWhen=x=>x?new Date(x).toLocaleString('en-IN',{timeZone:'Asia/Kolkata'}):'—';
+const opsURL=x=>{try{const u=new URL(String(x||'').trim());return ['https:','http:'].includes(u.protocol)&&!u.username&&!u.password?u.href:''}catch{return ''}};
+const opsOption=(value,label,selected)=>`<option value="${e(value)}" ${String(value)===String(selected)?'selected':''}>${e(label)}</option>`;
+const opsCSVHeader=['Sr. No.','Team','Date','Day','Location / Mode','Timing','No. of Hours'];
+const opsCalManager=()=>opsActive()&&['admin','lead'].includes(U.role);
+let opsScheduleRows=[],opsScheduleOwner='',opsScheduleError='',opsScheduleFile='',opsScheduleEpoch=0;
+function opsParseScheduleCSV(s){
+ s=String(s).replace(/^\uFEFF/,'');let rows=[],row=[],cell='',state=0,line=1;
+ const field=()=>{row.push(cell);cell='';state=0};
+ const end=()=>{field();if(row.some(x=>x.trim()))rows.push(row);row=[]};
+ for(let i=0;i<s.length;i++){const c=s[i];if(state===1){if(c==='"'){if(s[i+1]==='"'){cell+='"';i++}else state=2}else{cell+=c;if(c==='\n')line++}continue}
+ if(c===','){field();continue}if(c==='\n'||c==='\r'){if(c==='\r'&&s[i+1]==='\n')i++;end();line++;continue}
+ if(state===2){if(/\s/.test(c))continue;throw Error('Invalid quoted field near line '+line)}
+ if(c==='"'){if(cell.trim())throw Error('Unexpected quote near line '+line);cell='';state=1}else cell+=c;
+ }if(state===1)throw Error('Unclosed quoted field');end();return rows;
+}
+function opsDate(s){
+ s=String(s||'').trim();let m=s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})$/),y,mo,d;
+ if(m){[,y,mo,d]=m}else{m=s.match(/^(\d{1,2})[\/.\-](\d{1,2})[\/.\-](\d{4})$/);if(!m)return '';[,d,mo,y]=m}
+ y=+y;mo=+mo;d=+d;if(y<2000||y>2100)return '';const dt=new Date(y,mo-1,d,12);return dt.getFullYear()===y&&dt.getMonth()===mo-1&&dt.getDate()===d?calDate(dt):'';
+}
+function opsTiming(s){
+ const bits=String(s||'').trim().replace(/[–—−]/g,'-').split(/\s*(?:-|\bto\b)\s*/i);if(bits.length!==2)return null;
+ const parse=x=>{const m=x.trim().match(/^(\d{1,2})(?:[:.](\d{2}))?\s*(am|pm)?$/i);if(!m)return null;let h=+m[1],min=+(m[2]||0),a=(m[3]||'').toLowerCase();if(min>59||h>23||(a&&(h<1||h>12)))return null;return {h,min,a}};
+ const a=parse(bits[0]),b=parse(bits[1]);if(!a||!b)return null;
+ // With one explicit AM/PM choose the shortest positive same-day interval.
+ const possible=x=>x.a?[(x.h%12+(x.a==='pm'?12:0))*60+x.min]:((a.a||b.a)&&x.h>=1&&x.h<=12?[x.h%12*60+x.min,(x.h%12+12)*60+x.min]:[x.h*60+x.min]);
+ const pairs=possible(a).flatMap(start=>possible(b).filter(end=>end>start).map(end=>[start,end])).sort((x,y)=>(x[1]-x[0])-(y[1]-y[0]));
+ if(!pairs.length)return null;const [start,end]=pairs[0],fmt=n=>String(Math.floor(n/60)).padStart(2,'0')+':'+String(n%60).padStart(2,'0');
+ return {start:fmt(start),end:fmt(end),hours:(end-start)/60};
+}
+const opsCalTeams=()=>S.teams.filter(t=>!t.arch&&opsCalManager()&&calManage(t.trk));
+function opsCalMatch(r){const all=opsCalTeams();if(r.selected)return all.find(t=>String(t.id)===r.selected)||null;const q=opsNorm(r.team),ids=all.filter(t=>opsNorm(t.id)===q),names=all.filter(t=>opsNorm(t.name)===q);return ids.length===1?ids[0]:names.length===1?names[0]:null}
+function opsScheduleValidate(){
+ const accepted=[];return opsScheduleRows.map(r=>{
+ const team=opsCalMatch(r),date=opsDate(r.date),timing=opsTiming(r.timing),errors=[],warnings=[];
+ if(!team)errors.push('Select matching team');if(!date)errors.push('Invalid date (DD/MM/YYYY or YYYY-MM-DD)');
+ if(!timing)errors.push('Invalid timing (use 15:00–17:00 or 3 PM–5 PM)');
+ if(!r.location.trim())errors.push('Location / Mode required');
+ if(team&&(!team.tr||!S.users.some(u=>opsNorm(u.n)===opsNorm(team.tr)&&omoTrainerEligible(u))))errors.push('Team needs an active assigned trainer');
+ const hours=String(r.hours||'').trim();if(hours&&(!Number.isFinite(Number(hours))||Number(hours)<=0))errors.push('Invalid hours');
+ if(date){const day=(new Date(date+'T12:00:00').getDay()+6)%7;if(r.day&&![calDays[day].toLowerCase(),calDays[day].slice(0,3).toLowerCase()].includes(opsNorm(r.day)))warnings.push('Day differs from date; date used')}
+ if(timing&&hours&&Math.abs(+hours-timing.hours)>.015)warnings.push('Hours differ; calculated duration used');
+ let record=null;
+ if(!errors.length){record={once:true,trk:+team.trk,br:team.br,tr:team.tr,teamId:team.id,name:team.name,start:timing.start,end:timing.end,from:date,until:date,days:[(new Date(date+'T12:00:00').getDay()+6)%7],locationMode:r.location.trim(),hours:timing.hours,notes:'',importedBy:U.n,importedOn:opsStamp()};
+ const existing=calOccurrences(calList(),date).filter(x=>!['Cancelled','Rescheduled'].includes(x.status)),all=existing.concat(accepted.filter(x=>x.from===date));
+ const same=x=>(String(x.teamId||'')===String(team.id)||(!x.teamId&&opsNorm(x.name)===opsNorm(team.name)&&+x.trk===+team.trk&&opsNorm(x.br)===opsNorm(team.br)))&&x.start===record.start&&x.end===record.end;
+ if(all.some(same))errors.push('Duplicate – already scheduled');
+ else if(all.some(x=>(opsNorm(x.tr)===opsNorm(team.tr)||String(x.teamId||'')===String(team.id))&&x.start<record.end&&record.start<x.end))warnings.push('Overlapping trainer / team time');
+ if(!errors.length)accepted.push(record);
+ }
+ return {...r,teamObj:team,dateISO:date,timingObj:timing,record,errors,warnings};
+ });
+}
+function opsScheduleClear(){opsScheduleEpoch++;opsScheduleRows=[];opsScheduleError='';opsScheduleFile='';opsScheduleOwner='';draw()}
+async function opsScheduleChoose(el){
+ if(!opsCalManager()||!el.files?.[0])return;const f=el.files[0],owner=opsUserKey(U),epoch=++opsScheduleEpoch;
+ try{if(f.size>2e6)throw Error('Use a CSV file smaller than 2 MB');const rows=opsParseScheduleCSV(await f.text());if(!opsCalManager()||opsUserKey(U)!==owner||epoch!==opsScheduleEpoch)return;
+ const h=(rows.shift()||[]).map(x=>opsNorm(x).replace(/[^a-z0-9]/g,'')),alias=[['srno','srnumber','serialno'],['team','teamname','teamid'],['date'],['day'],['locationmode','location','mode'],['timing','time','timeslot'],['noofhours','hours','duration']];
+ const idx=alias.map(a=>h.findIndex(y=>a.includes(y)));if(idx.some(i=>i<0))throw Error('Missing required columns. Download the sample template.');
+ if(rows.length>1000)throw Error('Import at most 1,000 sessions per file.');
+ opsScheduleRows=rows.map((row,i)=>({row:i+2,sr:row[idx[0]]||'',team:row[idx[1]]||'',date:row[idx[2]]||'',day:row[idx[3]]||'',location:row[idx[4]]||'',timing:row[idx[5]]||'',hours:row[idx[6]]||'',selected:''}));opsScheduleError=rows.length?'':'The file has no schedule rows.';opsScheduleFile=f.name;opsScheduleOwner=owner;
+ }catch(err){if(!opsCalManager()||opsUserKey(U)!==owner||epoch!==opsScheduleEpoch)return;opsScheduleRows=[];opsScheduleError=err.message;opsScheduleOwner=owner;opsScheduleFile=f.name}draw();
+}
+function opsScheduleSelect(i,team){if(!opsCalManager()||opsScheduleOwner!==opsUserKey(U)||!opsScheduleRows[i])return;opsScheduleRows[i].selected=team;draw()}
+function opsScheduleCommit(){
+ if(!opsCalManager()||opsScheduleOwner!==opsUserKey(U))return;const a=opsScheduleValidate(),good=a.filter(r=>!r.errors.length),bad=a.length-good.length;if(!good.length)return toast('No valid schedules to import');
+ const warnings=good.filter(r=>r.warnings.length).length;
+ if(!confirm('Import '+good.length+' one-time sessions? '+bad+' invalid / duplicate rows will be skipped. '+warnings+' row(s) have warnings. Existing records will not be overwritten.'))return;
+ for(const r of good)calList().push({...r.record,id:opsID('CAL')});
+ const date=good[0].dateISO;calMonth=new Date(date.slice(0,7)+'-01T12:00:00');calMode='month';calTrainer='';FB='';Q='';opsScheduleRows=[];opsScheduleOwner='';opsScheduleFile='';opsScheduleError='';
+ log('Schedule CSV imported: '+good.length+' classes; '+bad+' rows skipped');toast(good.length+' classes added to calendar');shell();
+}
+function opsSchedulePanel(){
+ if(!opsCalManager())return '';const owns=opsScheduleOwner===opsUserKey(U),a=owns?opsScheduleValidate():[],teams=opsCalTeams(),good=a.filter(r=>!r.errors.length).length;
+ return `<div class="card ops-panel"><div class="top"><div><h3>Import Schedule CSV</h3><p>Upload date-specific sessions for existing teams. Trainer, track and reporting branch are filled automatically.</p></div><span class="sp"></span><button class="btn g" onclick="t2DownloadCsv('Schedule_Import_Template.csv',[opsCSVHeader,['1','Example Team','05/01/2027','Tuesday','School','15:00–17:00','2']])">Download sample CSV</button></div><p class="ops-note">Columns: ${opsCSVHeader.join(' · ')}. Date in DD/MM/YYYY or YYYY-MM-DD; use explicit AM/PM or 24-hour times. Imports create one-time classes.</p><div class="top"><input type="file" accept=".csv,text/csv" onchange="opsScheduleChoose(this)">${owns&&opsScheduleFile?`<span>${e(opsScheduleFile)}</span><button class="btn g" onclick="opsScheduleClear()">Clear preview</button>`:''}</div>${owns&&opsScheduleError?`<p class="ops-error">${e(opsScheduleError)}</p>`:''}${a.length?`<div class="top"><b>${good} ready · ${a.length-good} skipped / needs correction</b><button class="btn o" ${good?'':'disabled'} onclick="opsScheduleCommit()">Import ${good} sessions</button></div><div class="tw"><table><thead><tr><th>Row</th><th>CSV Team / Match</th><th>Trainer · Branch · Track</th><th>Date / Time</th><th>Location / Mode</th><th>Hours</th><th>Validation</th></tr></thead><tbody>${a.map((r,i)=>`<tr><td>${r.row}</td><td>${e(r.team)}<br><select aria-label="Match team" onchange="opsScheduleSelect(${i},this.value)">${opsOption('','Auto-match',r.selected)}${teams.map(t=>opsOption(t.id,t.name+' · '+t.br+' · Track '+t.trk,r.selected)).join('')}</select></td><td>${r.teamObj?e(r.teamObj.tr+' · '+r.teamObj.br+' · Track '+r.teamObj.trk):'Not matched'}</td><td>${e(r.dateISO||r.date)}<br>${e(r.timingObj?r.timingObj.start+' – '+r.timingObj.end:r.timing)}</td><td>${e(r.location)}</td><td>${r.timingObj?Number(r.timingObj.hours.toFixed(2)):e(r.hours)}</td><td>${r.errors.length?`<span class="ops-error">${e(r.errors.join('; '))}</span>`:r.warnings.length?`<span class="ops-warning">${e(r.warnings.join('; '))}</span>`:'✓ Ready'}</td></tr>`).join('')}</tbody></table></div>`:''}</div>`;
+}
+const opsPrevCalendar=calPage;calPage=function(){return opsSchedulePanel()+opsPrevCalendar()};
+const opsCalEntryOld=calEntryButton;calEntryButton=function(z){return (z.locationMode?`<br><small>📍 ${e(z.locationMode)}</small>`:'')+opsCalEntryOld(z)};
+const opsCalOpenOld=calOpenClass;calOpenClass=function(id,date){opsCalOpenOld(id,date);const d=document.getElementById('calClassDialog'),z=calList().find(x=>x.id===id);if(!d||!z?.locationMode)return;const p=document.createElement('p');p.textContent='Location / Mode: '+z.locationMode;d.insertBefore(p,d.children[1]||null)};
+/* Shared announcements and resource links. Recipient IDs are snapshotted for reporting. */
+const opsList=k=>k==='post'?(S.announcements||(S.announcements=[])):(S.masterResources||(S.masterResources=[]));
+const opsTrainers=()=>S.users.filter(omoTrainerEligible);
+function opsTargets(scope,target){
+ const users=opsTrainers();if(scope==='all')return users;
+ if(scope==='person')return users.filter(u=>opsUserKey(u)===target);
+ const records=[...(S.teams||[]).filter(t=>!t.arch),...(S.preStudents||[]).filter(t=>!t.backout),...(S.demoStudents||[]),...calList()];
+ return users.filter(u=>scope==='track'?(+u.trk===+target||records.some(t=>opsNorm(t.tr)===opsNorm(u.n)&&+t.trk===+target)):scope==='branch'?(opsNorm(u.br)===opsNorm(target)||records.some(t=>opsNorm(t.tr)===opsNorm(u.n)&&opsNorm(t.br)===opsNorm(target))):false);
+}
+const opsRecipients=x=>Array.isArray(x.recipients)?x.recipients:[];
+const opsRecipient=x=>opsRecipients(x).find(r=>r.id===opsUserKey(U));
+const opsMine=x=>opsStaff()&&(!x.archived&&!!opsRecipient(x));
+const opsUnread=()=>opsStaff()?opsList('post').filter(x=>opsMine(x)&&!opsRecipient(x).readAt).length:0;
+const opsTargetLabel=x=>x.scope==='all'?'All trainers':x.scope==='track'?'Track '+x.target:x.scope==='branch'?x.target:(opsRecipients(x)[0]?.name||'Selected trainer');
+const opsSorted=a=>a.slice().sort((x,y)=>Number(!!y.pinned)-Number(!!x.pinned)||String(y.createdAt).localeCompare(String(x.createdAt)));
+let opsEditing={post:'',resource:''},opsArchive={post:false,resource:false},opsSearch={post:'',resource:''},opsEditOwner='';
+function opsEdit(k,id){if(!opsAdmin()||!['post','resource'].includes(k))return;opsEditOwner=opsUserKey(U);opsEditing[k]=id;draw()}
+function opsTargetOptions(scope,target){if(scope==='track')return [1,2,3].map(k=>opsOption(k,'Track '+k,target)).join('');if(scope==='branch')return S.br.map(b=>opsOption(b,b,target)).join('');if(scope==='person')return opsTrainers().map(u=>opsOption(opsUserKey(u),u.n+(u.br?' · '+u.br:''),target)).join('');return opsOption('','All active trainers','')}
+function opsScopeChanged(){const s=v('opsScope');$('#opsTarget').innerHTML=opsTargetOptions(s,'');$('#opsTarget').disabled=s==='all';opsAudienceCount()}
+function opsAudienceCount(){const el=$('#opsAudienceCount');if(el)el.textContent=opsTargets(v('opsScope'),v('opsTarget')).length+' active trainer(s)'}
+function opsForm(k){
+ const x=opsEditOwner===opsUserKey(U)?opsList(k).find(x=>x.id===opsEditing[k])||{}:{},post=k==='post',scope=x.scope||'all';
+ return `<div class="card ops-panel"><h3>${x.id?'Edit':post?'Post':'Add'} ${post?'announcement':'resource'}</h3><div class="ops-fields"><label>${post?'Subject':'Resource name'}<input id="opsTitle" maxlength="160" value="${e(x.title||'')}" placeholder="${post?'Weekly update reminder':'Track 1 master sheet'}"></label><label>${post?'Priority':'Category'}<select id="opsKind">${(post?['Normal','Important','Urgent']:['Google Sheet','Google Doc','Google Form','Drive Folder','PDF / Guide','Other Link']).map(z=>opsOption(z,z,x.kind)).join('')}</select></label><label>${post?'Attachment / reference URL (optional)':'Resource URL'}<input id="opsLink" type="url" value="${e(x.url||'')}" placeholder="https://..."></label>${post?'':`<label>Access instruction<select id="opsAccess">${['View only','Edit / update'].map(z=>opsOption(z,z,x.access)).join('')}</select></label>`}<label>Audience<select id="opsScope" onchange="opsScopeChanged()">${[['all','All trainers'],['track','Track wise'],['branch','Branch wise'],['person','Individual trainer']].map(([a,b])=>opsOption(a,b,scope)).join('')}</select></label><label>Select audience<select id="opsTarget" ${scope==='all'?'disabled':''} onchange="opsAudienceCount()">${opsTargetOptions(scope,x.target)}</select><small id="opsAudienceCount">${opsTargets(scope,x.target|| (scope==='track'?'1':scope==='branch'?S.br[0]:'')).length} active trainer(s)</small></label></div><label class="ops-block">${post?'Message':'Description / update instructions'}<textarea id="opsBody" rows="4" maxlength="4000" placeholder="${post?'Write your announcement':'Explain what trainers should use or update'}">${e(x.body||'')}</textarea></label><div class="top"><label><input id="opsPin" type="checkbox" ${x.pinned?'checked':''}> Pin to top</label>${post?`<label><input id="opsAck" type="checkbox" ${x.ackRequired?'checked':''}> Require acknowledgement</label>`:''}<span class="sp"></span>${x.id?`<button class="btn g" onclick="opsEdit('${k}','')">Cancel edit</button>`:''}<button class="btn o" onclick="opsSave('${k}')">${x.id?'Save changes':post?'Publish announcement':'Save resource'}</button></div>${post?'':'<p class="ops-note">Actual Google Drive permissions must be granted separately. This dashboard stores and shares the link and intended access only.</p>'}</div>`;
+}
+function opsSave(k){
+ if(!opsAdmin()||!['post','resource'].includes(k))return;const post=k==='post',title=v('opsTitle').trim(),body=v('opsBody').trim(),raw=v('opsLink').trim(),url=opsURL(raw),scope=v('opsScope'),target=v('opsTarget'),users=opsTargets(scope,target),list=opsList(k),old=opsEditOwner===opsUserKey(U)?list.find(x=>x.id===opsEditing[k]):null;
+ if(!title||(post&&!body)||(!post&&!url)||(raw&&!url))return toast('Enter a title, '+(post?'message and a valid optional URL':'valid resource URL'));
+ if(!users.length)return toast('No active trainers match this audience');
+ const update={title,body,url,scope,target,kind:v('opsKind'),pinned:$('#opsPin').checked,access:post?'':v('opsAccess'),ackRequired:post&&$('#opsAck').checked};
+ // Preserve receipts for unchanged messages; require fresh read/ack if actual instructions change.
+ const changed=old&&['title','body','url','kind','ackRequired'].some(key=>old[key]!==update[key]);
+ if(changed&&post&&!confirm('Updated message will reset read and acknowledgement status. Continue?'))return;
+ if(!old&&post&&!confirm('Publish to '+users.length+' trainer(s)?'))return;
+ update.recipients=users.map(u=>{const id=opsUserKey(u),prev=old&&!changed&&opsRecipients(old).find(r=>r.id===id);return {id,name:u.n,readAt:prev?.readAt||'',ackAt:prev?.ackAt||''}});
+ if(old)Object.assign(old,update,{updatedAt:opsStamp()});else list.push({...update,id:opsID(post?'POST':'RES'),createdAt:opsStamp(),by:U.n,archived:false});
+ opsEditing[k]='';log((post?'Announcement ':'Resource ')+(old?'updated: ':'added: ')+title);toast(post?'Announcement saved':'Resource saved');draw()
+}
+function opsManage(k,id,action){
+ if(!opsAdmin())return;const x=opsList(k).find(z=>z.id===id);if(!x)return;
+ if(action==='archive'||action==='restore'){x.archived=action==='archive';x.updatedAt=opsStamp()}else if(action==='delete'){if(!confirm('Permanently remove "'+x.title+'"?'))return;if(k==='post')S.announcements=opsList(k).filter(z=>z.id!==id);else S.masterResources=opsList(k).filter(z=>z.id!==id)}else if(action==='pin')x.pinned=!x.pinned;else return;
+ log((k==='post'?'Announcement ':'Resource ')+action+': '+x.title);draw();
+}
+function opsRead(id,ack){if(!opsStaff())return;const x=opsList('post').find(p=>p.id===id);if(!x||!opsMine(x))return;const r=opsRecipient(x);if(!r.readAt)r.readAt=opsStamp();if(ack&&x.ackRequired&&!r.ackAt)r.ackAt=opsStamp();save();draw()}
+function opsLink(x,label){const u=opsURL(x.url);return u?`<a class="btn g ops-link" href="${e(u)}" target="_blank" rel="noopener noreferrer">${e(label)}</a>`:''}
+function opsReport(id){
+ if(!opsAdmin())return;const x=opsList('post').find(p=>p.id===id);if(!x)return;
+ document.getElementById('opsReport')?.remove();const d=document.createElement('dialog');d.id='opsReport';d.className='ops-dialog';
+ d.innerHTML=`<h3>${e(x.title)} · Acknowledgement log</h3><div class="tw"><table><tr><th>Trainer</th><th>Read</th><th>Acknowledged</th></tr>${opsRecipients(x).map(r=>`<tr><td>${e(r.name)}</td><td>${e(opsWhen(r.readAt))}</td><td>${x.ackRequired?e(opsWhen(r.ackAt)):'Not required'}</td></tr>`).join('')}</table></div><button class="btn g">Close</button>`;
+ d.querySelector('button').onclick=()=>d.close();d.addEventListener('close',()=>d.remove());document.body.append(d);d.showModal();
+}
+function opsCard(k,x){
+ const post=k==='post',r=opsRecipient(x),a=opsRecipients(x),admin=opsAdmin(),read=a.filter(z=>z.readAt).length,ack=a.filter(z=>z.ackAt).length;
+ return `<article class="card ops-item"><div class="top"><span class="ops-tag ${post&&x.kind==='Urgent'?'ops-urgent':''}">${e(x.kind)}</span>${x.pinned?'<span class="ops-tag">📌 Pinned</span>':''}${x.archived?'<span class="ops-tag">Archived</span>':''}${post&&r&&!r.readAt&&!x.archived?'<span class="ops-tag ops-unread">Unread</span>':''}<span class="sp"></span><small>${e(opsWhen(x.updatedAt||x.createdAt))}</small></div><h3>${e(x.title)}</h3><p class="ops-note">${e(x.by)} · ${e(opsTargetLabel(x))}${!post?' · '+e(x.access):''}</p>${x.body?`<div class="ops-copy">${e(x.body)}</div>`:''}<div class="top">${opsLink(x,post?'Open attachment':'Open resource')}${post&&r&&!x.archived?`<button class="btn g" onclick="opsRead('${x.id}',false)" ${r.readAt?'disabled':''}>${r.readAt?'Read ✓':'Mark as read'}</button>${x.ackRequired?`<button class="btn o" onclick="opsRead('${x.id}',true)" ${r.ackAt?'disabled':''}>${r.ackAt?'Acknowledged ✓':'Acknowledge'}</button>`:''}`:''}</div>${admin?`<div class="ops-adminline"><span>${a.length} recipients${post?' · '+read+' read'+(x.ackRequired?' · '+ack+' acknowledged':''):''}</span><div class="top">${post?`<button class="btn g" onclick="opsReport('${x.id}')">View read / ack log</button>`:''}<button class="btn g" onclick="opsEdit('${k}','${x.id}')">Edit</button><button class="btn g" onclick="opsManage('${k}','${x.id}','pin')">${x.pinned?'Unpin':'Pin'}</button><button class="btn g" onclick="opsManage('${k}','${x.id}','${x.archived?'restore':'archive'}')">${x.archived?'Restore':'Archive'}</button><button class="btn r" onclick="opsManage('${k}','${x.id}','delete')">Delete</button></div></div>`:''}</article>`
+}
+function opsPage(k){
+ if(!opsStaff())return '<div class="card">This area is available to staff only.</div>';
+ const post=k==='post',owner=opsUserKey(U),admin=opsAdmin(),q=opsNorm(opsSearch[k]),items=opsSorted(opsList(k).filter(x=>(admin?!!x.archived===opsArchive[k]:opsMine(x))&&(!q||opsNorm(x.title+' '+x.body+' '+x.kind).includes(q))));
+ return `<h2>${post?'📢 Announcements':'📁 Master Sheets & Resources'}</h2><p>${post?(admin?'Post updates for trainers and monitor read and acknowledgement status.':'Updates and instructions from Super Admin. Open attachments and acknowledge when requested.'):(admin?'Share master sheets, forms and reference links with the relevant trainers.':'Open resources assigned to you by Super Admin.')}</p>${admin?opsForm(k):''}<div class="card"><div class="top"><b>${items.length} ${post?'announcements':'resources'}${post?' · '+opsUnread()+' unread':''}</b><span class="sp"></span><input placeholder="Search ${post?'announcements':'resources'}" value="${e(opsSearch[k])}" onchange="opsSearch['${k}']=this.value;draw()"><button class="btn g" onclick="opsSearch['${k}']='';draw()">Clear</button>${admin?`<button class="btn g" onclick="opsArchive['${k}']=!opsArchive['${k}'];draw()">${opsArchive[k]?'Show active':'Show archived'}</button>`:''}</div></div><div class="ops-cards">${items.map(x=>opsCard(k,x)).join('')||'<div class="card">No matching '+(post?'announcements':'resources')+'.</div>'}</div>`;
+}
+NAV.splice(2,0,['announcements','📢 Announcements'],['masterresources','📁 Master Sheets & Resources']);
+const opsOldDraw=draw;draw=function(){
+ if(U&&!U.mc&&['announcements','masterresources'].includes(V)){$('#m').innerHTML=opsPage(V==='announcements'?'post':'resource')}else opsOldDraw();
+ const nav=document.querySelector('nav');if(nav){for(const b of nav.querySelectorAll('button')){const a=b.getAttribute('onclick')||'';if(a.includes("V='announcements'")){b.hidden=!opsStaff();b.textContent='📢 Announcements'+(opsUnread()?' ('+opsUnread()+')':'')}if(a.includes("V='masterresources'"))b.hidden=!opsStaff()}}
+ const top=document.querySelector('main > .top');let bell=$('#opsBell');if(top&&opsStaff()){if(!bell){bell=document.createElement('button');bell.className='btn g';bell.id='opsBell';bell.onclick=()=>{V='announcements';TID=null;shell()};top.prepend(bell)}bell.textContent='🔔 Notifications'+(opsUnread()?' ('+opsUnread()+')':'')}else bell?.remove();
+};
 
 load();setTh(TH);(async()=>{if(CLOUD){if(!CODE)return codeUI();if(await cloudLoad()){await ensureHashes();loginUI();startPoll()}return}await ensureHashes();loginUI();initSync()})();
 </script></body></html>
