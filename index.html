@@ -80,6 +80,9 @@ canvas.sg{border:1px dashed var(--mu);border-radius:8px;touch-action:none;backgr
 .compact-nav{display:flex;flex-direction:column;gap:5px;margin-top:8px}.compact-nav .compact-nav-button{display:flex;align-items:center;gap:6px;justify-content:space-between;min-height:44px;font-weight:600;line-height:1.3;text-align:left}.compact-nav-count{background:var(--o);color:white;min-width:21px;height:21px;display:inline-flex;align-items:center;justify-content:center;padding:0 6px;border-radius:20px;font-size:11px}.compact-nav-button.on .compact-nav-count{background:#fff;color:var(--o)}.compact-workspace{margin:0 0 14px;padding:6px;background:var(--c);border:1px solid var(--bd);border-radius:13px}.compact-tab-row{display:flex;gap:6px;align-items:center;flex-wrap:wrap}.compact-tab{border:0;background:transparent;color:var(--mu);font:inherit;font-weight:600;padding:10px 12px;border-radius:9px;cursor:pointer;text-align:left}.compact-tab:hover{background:var(--bg);color:var(--t)}.compact-tab.on{background:var(--o);color:white}.quick-summary{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:12px 0}.quick-stat{background:var(--c);border:1px solid var(--bd);border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:2px}.quick-stat b{font-size:24px;color:var(--b)}.quick-stat span{font-size:12px;color:var(--mu)}.quick-table-card{padding:0;overflow:hidden}.quick-table-title{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;gap:12px}.quick-table-title h3{margin:0 0 4px}.quick-savebar{background:var(--bg);border-block:1px solid var(--bd);padding:12px 16px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.quick-savebar small{display:block;margin-top:3px;color:var(--mu);font-size:12px}.quick-save-actions{display:flex;gap:8px;flex-wrap:wrap}.quick-savebar button:disabled,.quick-manage:disabled{opacity:.45;cursor:not-allowed}.quick-table{min-width:890px}.quick-table th,.quick-table td{padding:11px 12px}.quick-table th{background:var(--c)}.quick-table .quick-check-cell{text-align:center;width:52px;padding-left:6px;padding-right:6px}.quick-check{accent-color:#198754;width:19px;height:19px;margin:0;padding:0;cursor:pointer;vertical-align:middle}.quick-check:disabled{cursor:default;opacity:.65}.quick-status{background:var(--bg);padding:4px 8px;border-radius:7px;font-size:12px;font-weight:650;display:inline-block}.quick-complete{background:#dcfce7;color:#166534}.quick-backout .quick-status{background:#fee2e2;color:#991b1b}.quick-backout .quick-student{color:var(--mu)}.quick-dirty{background:color-mix(in srgb,var(--o) 8%,var(--c))}.quick-manage{width:110px;font-size:12px;max-width:140px}.quick-empty{text-align:center;color:var(--mu);padding:26px!important}
 @media(max-width:760px){nav .compact-nav{display:flex;flex-direction:row;gap:4px;overflow:visible;align-items:center;margin-top:0}nav .compact-nav-button{width:auto;min-height:40px;white-space:nowrap}.compact-workspace{overflow-x:auto}.compact-tab-row{flex-wrap:nowrap}.compact-tab{white-space:nowrap}.quick-summary{grid-template-columns:repeat(2,minmax(0,1fr))}.quick-table-title,.quick-savebar{padding:10px}.quick-savebar small{max-width:260px}}
 
+/* Large touch targets for the same team session checklist on both pages. */
+.team-tap-wrap{padding:4px}.att-header{display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-bottom:12px}.att-kicker{color:var(--mu);font-size:12px;font-weight:650}.att-numberline{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}.att-total{font-size:30px;line-height:1.2;color:var(--b);font-variant-numeric:tabular-nums}.att-remaining{font-size:12px;color:var(--mu)}.att-legend{display:flex;gap:14px;align-items:center;flex-wrap:wrap;font-size:12px;color:var(--mu)}.att-legend span{display:flex;gap:6px;align-items:center}.att-dot{display:inline-block;width:10px;height:10px;background:#a6b3c3;border-radius:50%}.att-dot.good{background:#1a9b55}.att-progress{height:8px;background:var(--bd);border-radius:99px;overflow:hidden;margin-bottom:16px}.att-progress-fill{background:#199b55;display:block;height:100%;border-radius:99px;transition:width .2s}.team-tap-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(62px,1fr));gap:8px}.team-tap-button{position:relative;display:flex;justify-content:center;align-items:center;gap:5px;border-radius:10px;min-height:49px;min-width:0;padding:9px 5px;font:inherit;font-weight:750;cursor:pointer;touch-action:manipulation;transition:background .12s,transform .12s;outline-offset:2px;border:1px solid var(--bd);font-variant-numeric:tabular-nums}.team-tap-button:active:not(:disabled){transform:scale(.96)}.team-tap-button.att-checked{background:#198b4d;color:#fff;border-color:#198b4d}.team-tap-button.att-unchecked{color:var(--t);background:var(--bg)}.team-tap-button.att-unchecked[data-status="1"]{border-bottom:3px solid #8b5cf6}.team-tap-button.att-unchecked[data-status="2"]{border-bottom:3px solid #2563eb}.team-tap-button.att-unchecked[data-status="4"]{border-bottom:3px solid #ea850d}.team-tap-button.att-unchecked[data-status="5"]{border-bottom:3px solid #c89b00}.team-tap-button.att-pending:after{position:absolute;top:4px;right:4px;width:6px;height:6px;border-radius:50%;background:#f2b94b;content:""}.team-tap-button:disabled{cursor:default;opacity:.9}.att-tick{font-size:14px;line-height:1}.att-footer{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-top:16px;padding-top:14px;border-top:1px solid var(--bd)}.att-footer b{font-size:13px}.att-footer small{display:block;color:var(--mu);font-size:12px;line-height:1.4;margin-top:3px;max-width:600px}.att-actions{display:flex;gap:8px;flex-wrap:wrap}.att-actions button{min-height:39px}.att-actions button:disabled{opacity:.45;cursor:default}@media(max-width:760px){.team-tap-grid{grid-template-columns:repeat(auto-fill,minmax(51px,1fr));gap:5px}.team-tap-button{min-height:47px;font-size:13px}.att-total{font-size:26px}.att-actions{width:100%;justify-content:flex-end}.att-footer small{max-width:100%}}
+
 </style><style>
 #calClassDialog::backdrop{background:rgba(15,23,42,.58)}
 #calClassDialog input,#calClassDialog select,#calClassDialog textarea{max-width:100%;box-sizing:border-box}
@@ -1453,6 +1456,100 @@ psPage=function(){
  return `<h2>Student Management</h2><div class="compact-workspace"><div class="compact-tab-row">${tabs.map(([id,label])=>`<button class="compact-tab ${psQuickMode===id?'on':''}" onclick="psQuickSwitch('${id}')" ${psQuickMode===id?'aria-current="page"':''}>${label}${id==='preskill'&&psQuickPending()?' ('+psQuickPending()+' unsaved)':''}</button>`).join('')}</div></div>${psQuickMode==='register'?psQuickRegisterPanel():psQuickMode==='demo'?demoPanel():psQuickTable()}`
 };
 const psQuickLoginOld=loginUI;loginUI=function(){psQuickDraft.clear();psQuickOwner='';psQuickMode='preskill';compactLastView={};return psQuickLoginOld()};
+
+/* === Team session attendance: tap to check, tap to undo, save once === */
+let teamTapOwner='',teamTapDraft=new Map();
+function teamTapEnsure(){
+ const key=U?opsUserKey(U):'';if(key!==teamTapOwner){teamTapOwner=key;teamTapDraft.clear()}
+}
+function teamTapRecord(id){return S.teams.find(t=>String(t.id)===String(id))}
+function teamTapCanEdit(t){
+ if(!opsActive()||!t||t.arch||!Array.isArray(t.s)||U.role==='observer')return false;
+ const account=S.users.find(u=>opsUserKey(u)===opsUserKey(U));
+ return !!(account&&account.st!=='Inactive'&&canE(t))
+}
+function teamTapOriginal(t,i){const n=Number(t.s[i]);return Number.isInteger(n)&&n>=0&&n<SS.length?n:0}
+function teamTapState(t,i){return teamTapDraft.get(t.id)?.get(i)?.to??teamTapOriginal(t,i)}
+function teamTapCount(t){return t.s.reduce((n,_,i)=>n+(teamTapState(t,i)===3?1:0),0)}
+function teamTapPending(){return [...teamTapDraft.values()].reduce((n,m)=>n+m.size,0)}
+function teamTapPendingTeams(){return [...teamTapDraft.values()].filter(m=>m.size).length}
+function teamTapLabel(n){return n?'Save Attendance ('+n+')':'Save Attendance'}
+function teamTapHint(){const n=teamTapPending(),teams=teamTapPendingTeams();return n?n+' unsaved change'+(n===1?'':'s')+(teams>1?' across '+teams+' teams':''):'No unsaved changes'}
+function teamTapTitle(t,i){const status=teamTapState(t,i),d=t.sd?.[i+1]?.d;return 'Session '+(i+1)+' · '+SS[status]+(d&&status===teamTapOriginal(t,i)?' · '+d:'')}
+function teamTapButtonHTML(t,i,ed){
+ const status=teamTapState(t,i),checked=status===3,pending=teamTapDraft.get(t.id)?.has(i);
+ return `<button type="button" class="team-tap-button ${checked?'att-checked':'att-unchecked'} ${pending?'att-pending':''}" data-team="${e(t.id)}" data-index="${i}" data-status="${status}" aria-pressed="${checked}" aria-label="Session ${i+1}, ${e(SS[status])}" title="${e(teamTapTitle(t,i))}" ${ed?'':'disabled'} onclick="teamTapToggle(this)"><span class="att-number">${i+1}</span><span class="att-tick" aria-hidden="true">${checked?'✓':'□'}</span></button>`
+}
+function teamTapRefresh(t,root){
+ if(!root)return;const n=teamTapPending(),count=teamTapCount(t);
+ for(const b of root.querySelectorAll('.team-tap-button')){const i=+b.dataset.index,status=teamTapState(t,i),checked=status===3;
+  b.classList.toggle('att-checked',checked);b.classList.toggle('att-unchecked',!checked);b.classList.toggle('att-pending',!!teamTapDraft.get(t.id)?.has(i));b.dataset.status=String(status);
+  b.setAttribute('aria-pressed',String(checked));b.setAttribute('aria-label','Session '+(i+1)+', '+SS[status]);b.title=teamTapTitle(t,i);
+  const tick=b.querySelector('.att-tick');if(tick)tick.textContent=checked?'✓':'□';
+ }
+ const total=root.querySelector('.att-total');if(total)total.textContent=count+' / '+t.s.length;
+ const remaining=root.querySelector('.att-remaining');if(remaining)remaining.textContent=(t.s.length-count)+' remaining';
+ const meter=root.querySelector('.att-progress-fill');if(meter)meter.style.width=(t.s.length?count/t.s.length*100:0)+'%';
+ const hint=root.querySelector('.att-hint');if(hint)hint.textContent=teamTapHint();
+ const saveBtn=root.querySelector('.att-save');if(saveBtn){saveBtn.disabled=!n;saveBtn.textContent=teamTapLabel(n)}
+ const resetBtn=root.querySelector('.att-reset');if(resetBtn)resetBtn.disabled=!n;
+}
+function teamTapToggle(button){
+ teamTapEnsure();const t=teamTapRecord(button.dataset.team),i=Number(button.dataset.index);
+ if(!teamTapCanEdit(t)||!Number.isInteger(i)||i<0||i>=t.s.length)return toast('Session is read-only');
+ const saved=teamTapOriginal(t,i),change=teamTapDraft.get(t.id)?.get(i);
+ if(change){
+  // Tapping again exactly restores the saved state, including Scheduled or In Progress.
+  const m=teamTapDraft.get(t.id);m.delete(i);if(!m.size)teamTapDraft.delete(t.id)
+ }else{
+  if(!teamTapDraft.has(t.id))teamTapDraft.set(t.id,new Map());
+  teamTapDraft.get(t.id).set(i,{from:saved,to:saved===3?0:3})
+ }
+ teamTapRefresh(t,button.closest('.team-tap-wrap'))
+}
+function teamTapDiscard(){
+ teamTapEnsure();if(!teamTapPending()||!confirm('Discard all unsaved attendance changes?'))return;
+ teamTapDraft.clear();draw()
+}
+function teamTapSaveAll(){
+ teamTapEnsure();if(!opsActive()||!teamTapPending())return;
+ const date=new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Kolkata',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
+ let changed=0,skipped=0,conflicts=0;const audits=[];
+ for(const [id,changes] of teamTapDraft){
+  const t=teamTapRecord(id);if(!teamTapCanEdit(t)){skipped+=changes.size;continue}
+  const notes=[];
+  for(const [i,c] of changes){
+   if(!Number.isInteger(i)||i<0||i>=t.s.length){skipped++;continue}
+   const actual=teamTapOriginal(t,i);if(actual===c.to)continue;
+   if(actual!==c.from){conflicts++;continue}
+   if(!t.sd||typeof t.sd!=='object')t.sd={};
+   const prev=t.sd[i+1]||{},oldDate=prev.d||'';
+   t.s[i]=c.to; // keep the established numeric status schema and existing progress calculations
+   t.sd[i+1]={...prev,d:c.to===3?date:''}; // retain remarks and evidence; clear completion date if unchecked
+   notes.push('S'+(i+1)+' '+SS[actual]+' → '+SS[c.to]+(oldDate?' (previous date '+oldDate+')':''));
+   changed++
+  }
+  if(notes.length)audits.push({team:id,msg:'Session attendance saved: '+notes.join('; ')})
+ }
+ teamTapDraft.clear();
+ // Batch the activity log and state into a single save rather than one push per checkbox.
+ if(changed){
+  S.log=S.log||[];
+  for(const a of audits)S.log.unshift({d:new Date().toLocaleString(),u:U.n,t:a.team,m:a.msg});
+  S.log=S.log.slice(0,300);save()
+ }
+ // Preserve Track 2 progress remarks while the view refreshes.
+ const draftNote=document.getElementById('t2ProgressNote')?.value;
+ draw();if(draftNote!==undefined&&document.getElementById('t2ProgressNote'))document.getElementById('t2ProgressNote').value=draftNote;
+ toast(changed+' session change'+(changed===1?'':'s')+' saved'+(skipped?' · '+skipped+' no longer editable':'')+(conflicts?' · '+conflicts+' changed elsewhere; review & retry':''))
+}
+sg=function(t){
+ teamTapEnsure();const ed=teamTapCanEdit(t),n=teamTapPending(),done=teamTapCount(t);
+ const percent=t.s.length?done/t.s.length*100:0;
+ return `<div class="team-tap-wrap"><div class="att-header"><div><div class="att-kicker">Sessions completed</div><div class="att-numberline"><strong class="att-total">${done} / ${t.s.length}</strong><span class="att-remaining">${t.s.length-done} remaining</span></div></div><div class="att-legend"><span><i class="att-dot good"></i> Completed</span><span><i class="att-dot"></i> Not completed</span></div></div><div class="att-progress"><i class="att-progress-fill" style="width:${percent}%"></i></div><div class="team-tap-grid" aria-label="Session attendance">${t.s.map((_,i)=>teamTapButtonHTML(t,i,ed)).join('')}</div><div class="att-footer"><div><b class="att-hint">${ed?teamTapHint():'View only'}</b><small>${ed?'Tap a session to tick it, tap again to undo. Save when finished. All pending team changes are saved together.':'Session completion is read-only for your account.'}</small></div>${ed||n?`<div class="att-actions"><button class="btn g att-reset" ${n?'':'disabled'} onclick="teamTapDiscard()">Discard</button><button class="btn o att-save" ${n?'':'disabled'} onclick="teamTapSaveAll()">${teamTapLabel(n)}</button></div>`:''}</div></div>`
+};
+const teamTapT2ProgressOld=t2ProgressSubmit;t2ProgressSubmit=function(id){teamTapEnsure();if(teamTapDraft.get(id)?.size)return toast('Save session attendance before submitting track progress');return teamTapT2ProgressOld(id)};
+const teamTapLoginOld=loginUI;loginUI=function(){teamTapDraft.clear();teamTapOwner='';return teamTapLoginOld()};
 
 load();setTh(TH);(async()=>{if(CLOUD){if(!CODE)return codeUI();if(await cloudLoad()){await ensureHashes();loginUI();startPoll()}return}await ensureHashes();loginUI();initSync()})();
 </script></body></html>
