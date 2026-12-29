@@ -122,7 +122,7 @@ function csv(r){return"\ufeff"+r.map(a=>a.map(c=>{c=c==null?"":String(c);return/
 function loginUI(){$("#root").innerHTML=`<div id="login"><div class="card"><img src="${LOGO}" style="width:100%;border-radius:12px;margin-bottom:8px"><div style="font-size:34px">🤖⚽💡</div><h2 style="color:var(--o);margin:0">OMOTEC Codeavour Tracker</h2><p style="color:var(--mu)">Codeavour 8.0 – Competition Management System<br>by OMOTEC</p><p><select id="lu" style="width:100%">${S.users.filter(u=>u.st!="Inactive").map(u=>`<option value="${e(u.n)}">${e(u.n)} (${rl(u)})</option>`).join("")}</select></p><p><input id="lp" type="password" placeholder="Password" style="width:100%"><label style="font-size:12px"><input type="checkbox" onchange="$('#lp').type=this.checked?'text':'password'"> Show password</label></p><button class="btn o" style="width:100%" onclick="doLogin()">Login</button></div></div>`}
 
 const NAV=[["dash","🏠 Dashboard"],["teams","🤖 Team Management"],["sess","📚 Session Tracking"],["weekly","📝 Weekly Updates"],["inv","📦 Inventory Management"],["flags","🚩 Red Flags"],["idea","💡 Idea Bank",[0,1]],["t2","🏆 Track 2 Scores",[0,2]],["appr","✅ Ideation & Approval",[0,1,2]],["match","⚽ Match Management",[0,3]],["rep","📊 Reports & Analytics"],["adm","⚙️ Admin & Data","admin"]];
-function shell(){$("#root").innerHTML=`<div id="app"><nav><img src="${LOGO}" style="width:100%;border-radius:10px;margin-bottom:8px"><h2>OMOTEC Codeavour Tracker</h2><small>Codeavour 8.0 · Registration & Export update</small>${compactNavHTML()}<div class="mascot"><div style="font-size:30px">🤖⚽</div>Build • Code • Play • Win!</div></nav><main><div class="hero"><div><b>OMOTEC Codeavour Tracker</b><br>Innovation • Line Follower • Robo Soccer</div><span class="mc">🤖⚽💡🏆</span></div><div class="tabs">${[[0,"🌈 All Tracks"],[1,"💡 Track 1 · Innovation"],[2,"🏁 Track 2 · Clean Energy AI-Robo"],[3,"⚽ Track 3 · Robo Soccer"]].filter(x=>U.role!="lead"||x[0]==U.trk).map(x=>`<button class="tab ${TS==x[0]?"on":""}" onclick="setTS(${x[0]})">${x[1]}</button>`).join("")}</div><div class="top"><b>Filters:</b><input placeholder="Search teams" value="${e(Q)}" oninput="Q=this.value;draw()"><select onchange="FB=this.value;draw()"><option value="">All branches</option>${S.br.map(b=>`<option ${FB==b?"selected":""}>${b}</option>`).join("")}</select><span class="sp"></span><select onchange="setTh(this.value)">${[["pastel","🎨 Pastel"],["omotec","🟠 OMOTEC"],["pitch","⚽ Pitch"],["neon","🤖 Neon Robot"],["sunset","🌅 Sunset"]].map(x=>`<option value="${x[0]}" ${TH==x[0]?"selected":""}>${x[1]}</option>`).join("")}</select><button class="btn g" onclick="V='pw';shell()">Change password</button><span>${e(U.n)} (${rl(U)})</span><button class="btn g" onclick="U=null;loginUI()">Logout</button></div><div id="m"></div></main></div>`;draw()}
+function shell(){$("#root").innerHTML=`<div id="app"><nav><img src="${LOGO}" style="width:100%;border-radius:10px;margin-bottom:8px"><h2>OMOTEC Codeavour Tracker</h2><small>Codeavour 8.0 · Registration CSV Import update</small>${compactNavHTML()}<div class="mascot"><div style="font-size:30px">🤖⚽</div>Build • Code • Play • Win!</div></nav><main><div class="hero"><div><b>OMOTEC Codeavour Tracker</b><br>Innovation • Line Follower • Robo Soccer</div><span class="mc">🤖⚽💡🏆</span></div><div class="tabs">${[[0,"🌈 All Tracks"],[1,"💡 Track 1 · Innovation"],[2,"🏁 Track 2 · Clean Energy AI-Robo"],[3,"⚽ Track 3 · Robo Soccer"]].filter(x=>U.role!="lead"||x[0]==U.trk).map(x=>`<button class="tab ${TS==x[0]?"on":""}" onclick="setTS(${x[0]})">${x[1]}</button>`).join("")}</div><div class="top"><b>Filters:</b><input placeholder="Search teams" value="${e(Q)}" oninput="Q=this.value;draw()"><select onchange="FB=this.value;draw()"><option value="">All branches</option>${S.br.map(b=>`<option ${FB==b?"selected":""}>${b}</option>`).join("")}</select><span class="sp"></span><select onchange="setTh(this.value)">${[["pastel","🎨 Pastel"],["omotec","🟠 OMOTEC"],["pitch","⚽ Pitch"],["neon","🤖 Neon Robot"],["sunset","🌅 Sunset"]].map(x=>`<option value="${x[0]}" ${TH==x[0]?"selected":""}>${x[1]}</option>`).join("")}</select><button class="btn g" onclick="V='pw';shell()">Change password</button><span>${e(U.n)} (${rl(U)})</span><button class="btn g" onclick="U=null;loginUI()">Logout</button></div><div id="m"></div></main></div>`;draw()}
 function draw(){if(U&&U.mc)V="pw";$("#m").innerHTML=({dash,teams,sess,weekly,inv,flags,idea,t2,appr,match,rep,adm,pw})[V]()}
 const fT=()=>vt().filter(t=>(!Q||(t.name+t.id+t.tr).toLowerCase().includes(Q.toLowerCase()))&&(!FB||t.br==FB));
 function dash0(){const T=fT(),F=AF().filter(f=>T.some(t=>t.id==f.team)),ids=T.map(t=>t.id),I=S.inv.filter(i=>!i.team?(!TS||i.trk==TS):ids.includes(i.team));
@@ -2222,6 +2222,179 @@ function profileTeamAssignmentSave(id){
  draw();toast('Competition student assignments saved')
 }
 const profileTeamProfBefore=prof;prof=function(t){return profileTeamProfBefore(t)+(PT===omoStudentTab?profileTeamAssignmentPanel(t):'')};
+
+/* === Competition Registration CSV batch import: existing teams only === */
+const riHeaders=['Team ID','Team Name','Branch',...codeavourRegHeaders];
+const riNorm=gsNorm;
+let riMode='teams',riOwner='',riEpoch=0,riBusy=false,riFile='',riError='',riRows=[],riChoices=new Map(),riExcluded=new Set(),riReplace=new Set(),riDrafts=false,riSignature='';
+function riManager(){return opsActive()&&['admin','lead'].includes(U.role)&&S.users.some(a=>a.st!=='Inactive'&&opsUserKey(a)===opsUserKey(U)&&a.role===U.role)}
+function riReset(){riEpoch++;riBusy=false;riFile='';riError='';riRows=[];riChoices.clear();riExcluded.clear();riReplace.clear();riDrafts=false;riSignature=''}
+function riEnsure(){let key=U?opsUserKey(U):'';if(key!==riOwner){riOwner=key;riMode='teams';riReset()}}
+function riSwitch(mode){riEnsure();if(!riManager()||!['teams','import'].includes(mode))return;riMode=mode;draw()}
+function riClear(){if(!riManager())return;riReset();draw()}
+function riAllowedTeams(){return codeavourRegTeams()}
+function riGender(x){let n=riNorm(x);return ({m:'Male',male:'Male',boy:'Male',f:'Female',female:'Female',girl:'Female',other:'Other',prefernottosay:'Prefer not to say',prefernottodisclose:'Prefer not to say'})[n]||''}
+function riAge(x){return codeavourRegAges.find(s=>riNorm(s)===riNorm(x))||''}
+function riParse(text){
+ if(String(text).includes('\u0000'))throw Error('Use a CSV file saved as UTF-8.');
+ const rows=opsParseScheduleCSV(text);if(rows.length<2)throw Error('The CSV contains no data rows.');
+ if(rows.length>2501)throw Error('Maximum 2,500 data rows per upload.');
+ const headers=rows[0].map(riNorm);
+ const fields={teamId:['Team ID','Team Code','Tracker ID'],teamName:['Team Name','Team','Batch / Team'],branch:['Branch','Reporting Branch','Centre','Center'],track:['Track','Track Name','Course / Track','Course Name'],email:['email','Registration Email','Email Address'],age:['age_group','Age Group','Category','Age Category'],country:['country'],size:['team_size','Team Size','Number of Students'],parent:['parents_contact_1','Parent Contact','Parent Contact Number','Parent / Guardian Contact','Parent Phone'],name1:['full_name_first_student','Student 1 Name','First Student Name','Student Name','Student 1'],name2:['full_name_second_student','Student 2 Name','Second Student Name','Student 2'],name3:['full_name_third_student','Student 3 Name','Third Student Name','Student 3'],grade1:['class_1','Grade 1','Class 1','Grade / Class','Grade','Class'],grade2:['class_2','Grade 2','Class 2'],grade3:['class_3','Grade 3','Class 3'],gender1:['gender_1','Gender 1','Gender'],gender2:['gender_2','Gender 2'],gender3:['gender_3','Gender 3']};
+ const idx={};for(const [key,list] of Object.entries(fields)){idx[key]=headers.findIndex(h=>list.map(riNorm).includes(h))}
+ if(idx.teamId<0&&idx.teamName<0&&idx.name1<0&&idx.name2<0&&idx.name3<0)throw Error('Include Team ID, Team Name or student-name columns.');
+ if(['email','age','country','size','parent','name1','name2','name3','grade1','grade2','grade3','gender1','gender2','gender3'].every(k=>idx[k]<0))throw Error('No registration columns found. Download the registration CSV template.');
+ const parsed=rows.slice(1).map((row,i)=>{
+  const get=k=>idx[k]<0?'':String(row[idx[k]]??'').trim(),trackRaw=get('track'),track=gsTrack(trackRaw),branch=get('branch'),sizeRaw=get('size');
+  const students=[1,2,3].map(j=>({name:get('name'+j),grade:profileGrade(get('grade'+j)),genderRaw:get('gender'+j),gender:riGender(get('gender'+j))}));
+  const highest=students.reduce((n,p,j)=>p.name||p.grade||p.genderRaw?j+1:n,0),ageRaw=get('age'),errors=[];
+  if(trackRaw&&!track)errors.push('Invalid track');
+  if(sizeRaw&&(!/^\d+$/.test(sizeRaw)||+sizeRaw<1||+sizeRaw>3))errors.push('Team size must be 1–3');
+  if(sizeRaw&&+sizeRaw<highest)errors.push('Student fields exceed specified team size');
+  if(ageRaw&&!riAge(ageRaw))errors.push('Invalid age group');
+  if(students.some(p=>p.genderRaw&&!p.gender))errors.push('Invalid gender');
+  const names=students.map(p=>p.name).filter(Boolean).map(opsNorm);if(new Set(names).size!==names.length)errors.push('Repeated student in the same team');
+  // Import only whitelisted registration fields. Credential and partner columns are intentionally ignored.
+  const data={row:i+2,teamId:get('teamId'),teamName:get('teamName'),branch,track,trackRaw,size: sizeRaw?+sizeRaw:0,highest,email:get('email'),age:riAge(ageRaw),country:get('country'),parentsContact:get('parent'),students,errors};
+  // Entirely empty mapped rows, e.g. credentials-only lines, must not become drafts.
+  return data
+ }).filter(r=>r.teamId||r.teamName||r.students.some(p=>p.name)||r.email||r.parentsContact);
+ if(!parsed.length)throw Error('No registration records found.');
+ return parsed
+}
+function riCandidates(r){
+ return riAllowedTeams().filter(t=>(!r.track||+t.trk===+r.track)&&(!r.branch||gsBranchKey(t.br)===gsBranchKey(r.branch)));
+}
+function riTeamNames(t){
+ return new Set([...profileCompetitionMembers(t).map(m=>m.name),...(t.codeavourRegistration?.students||[]).map(m=>m.name)].filter(Boolean).map(opsNorm))
+}
+function riAutoMatch(r){
+ const candidates=riCandidates(r);
+ if(r.teamId){
+  const exact=candidates.filter(t=>opsNorm(t.id)===opsNorm(r.teamId));
+  if(exact.length!==1)return '';
+  if(r.teamName&&!gsMatchesAlias(exact[0],r.teamName))return '';
+  return exact[0].id
+ }
+ if(r.teamName){const exact=candidates.filter(t=>gsMatchesAlias(t,r.teamName));if(exact.length===1)return exact[0].id;return ''}
+ const names=r.students.map(p=>opsNorm(p.name)).filter(Boolean);if(!names.length)return '';
+ const matches=candidates.filter(t=>{const members=riTeamNames(t);return names.every(n=>members.has(n))});
+ return matches.length===1?matches[0].id:''
+}
+function riRecordData(r,t){
+ const def=codeavourRegDefault(t),members=profileCompetitionMembers(t),anyNames=r.students.some(p=>p.name);
+ const n=r.size||r.highest||def.size||1,students=[];
+ for(let i=0;i<n&&i<3;i++){
+  const p=r.students[i]||{},name=p.name||(!anyNames?def.students[i]?.name:'')||'';
+  const matches=members.filter(m=>opsNorm(m.name)===opsNorm(name)&&name);
+  const m=matches.length===1?matches[0]:null;
+  students.push({name,grade:p.grade||m?.grade||'',gender:p.gender||m?.gender||''})
+ }
+ const firstMatches=members.filter(m=>students[0]?.name&&opsNorm(m.name)===opsNorm(students[0].name)),first=firstMatches.length===1?firstMatches[0].profile:null;
+ return {email:r.email||(first?profileEmail(first):''),age:r.age||def.age||'',country:r.country||(first?profileCountry(first):'India'),size:n,parentsContact:r.parentsContact||(first?profileParent(first):''),students};
+}
+function riComparable(d){
+ return JSON.stringify({email:studentProfileText(d?.email),age:studentProfileText(d?.age),country:studentProfileText(d?.country),size:+d?.size||0,parentsContact:studentProfileText(d?.parentsContact),students:(d?.students||[]).slice(0,+d?.size||0).map(p=>({name:studentProfileText(p.name),grade:profileGrade(p.grade),gender:studentProfileText(p.gender)}))})
+}
+function riPlan(){
+ const records=riRows.map(r=>{
+  const choice=riChoices.has(r.row)?riChoices.get(r.row):riAutoMatch(r),candidates=riCandidates(r);
+  const t=candidates.find(t=>String(t.id)===String(choice));
+  const warnings=[],errors=[...r.errors];let data=null,validation='',status='',same=false,existing=false;
+  if(choice==='skip')status='Skipped';
+  else if(!t){errors.push(candidates.length?'Select the existing tracker team':'No matching team in selected track / branch');}
+  else{
+   data=riRecordData(r,t);existing=!!t.codeavourRegistration;same=existing&&riComparable(t.codeavourRegistration)===riComparable(data);
+   // Invalid nonblank contact data is a hard error, not an incomplete draft.
+   if(data.email&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email))errors.push('Invalid registration email');
+   if(data.parentsContact&&(!/^[+\d\s().-]+$/.test(data.parentsContact)||data.parentsContact.replace(/\D/g,'').length<7))errors.push('Invalid parent contact');
+   if([data.email,data.country,...data.students.flatMap(p=>[p.name,p.grade])].some(x=>/^[=+@-]/.test(String(x||'').trim())))errors.push('Invalid leading spreadsheet formula character');
+   if(data.students.some(p=>p.name.length>160||p.grade.length>30)||data.email.length>254||data.country.length>100||data.parentsContact.length>40)errors.push('Registration field exceeds permitted length');
+   const names=data.students.map(p=>opsNorm(p.name)).filter(Boolean);if(new Set(names).size!==names.length)errors.push('Repeated student in same team');
+   validation=codeavourRegValidate(data);
+   if(existing&&!codeavourRegValidate(t.codeavourRegistration)&&validation&&!same)errors.push('Cannot replace completed registration with an incomplete draft');
+   if(r.teamId&&opsNorm(r.teamId)!==opsNorm(t.id))warnings.push('Manually matched to a different team ID');
+   if(r.teamName&&!gsMatchesAlias(t,r.teamName))warnings.push('CSV team name differs from tracker');
+   if(r.age&&riAge(t.cat)&&r.age!==riAge(t.cat))warnings.push('Age group differs from team category');
+   const known=riTeamNames(t);if(known.size&&names.some(n=>!known.has(n)))warnings.push('Verify student names against the team roster');
+  }
+  return {r,choice,candidates,t,data,validation,errors,warnings,existing,same,status,include:false}
+ });
+ // For exact repeated entries, keep the first. Different rows mapped to the same team must be resolved.
+ const byTeam=new Map();
+ for(const p of records)if(p.t&&!p.errors.length&&p.status!=='Skipped'){
+  const k=String(p.t.id);if(!byTeam.has(k))byTeam.set(k,[]);byTeam.get(k).push(p)
+ }
+ for(const group of byTeam.values())if(group.length>1){
+  const sigs=new Set(group.map(p=>riComparable(p.data)));
+  if(sigs.size===1){for(const p of group.slice(1))p.status='Duplicate CSV row'}
+  else for(const p of group)p.errors.push('Multiple different rows for this team. Set unwanted rows to Skip row.')
+ }
+ for(const p of records){
+  if(p.status)continue;
+  if(p.errors.length)p.status='Needs correction';
+  else if(p.same)p.status='Already imported';
+  else if(p.existing&&!riReplace.has(p.r.row))p.status='Existing registration';
+  else if(p.validation&&!riDrafts)p.status='Incomplete details';
+  else {p.status=p.validation?'Ready as pending draft':'Ready';p.include=!riExcluded.has(p.r.row)}
+ }
+ return records
+}
+function riPlanStamp(plan){return JSON.stringify(plan.map(p=>[p.r.row,p.choice,p.t?.id||'',p.status,p.include,p.errors,p.validation,p.data?riComparable(p.data):'',p.t?.codeavourRegistration?riComparable(p.t.codeavourRegistration):'']))}
+async function riChooseFile(file){
+ riEnsure();if(!riManager()||!file)return;
+ riReset();const owner=riOwner,epoch=riEpoch;riFile=String(file.name||'registration.csv');riBusy=true;draw();
+ try{
+  if(!/\.csv$/i.test(riFile))throw Error('Choose a .csv file.');
+  if(file.size>5*1024*1024)throw Error('Maximum CSV size is 5 MB.');
+  const data=riParse(await file.text());if(riOwner!==owner||riEpoch!==epoch||!riManager())return;riRows=data
+ }catch(err){if(riOwner===owner&&riEpoch===epoch)riError=String(err.message||err)}
+ finally{if(riOwner===owner&&riEpoch===epoch){riBusy=false;draw()}}
+}
+function riPick(row,value){if(!riManager()||!riRows.some(r=>r.row===row))return;riChoices.set(row,value);riReplace.delete(row);riExcluded.delete(row);draw()}
+function riToggle(row,on){if(!riManager())return;if(on)riExcluded.delete(row);else riExcluded.add(row);draw()}
+function riReplacement(row,on){if(!riManager())return;if(on)riReplace.add(row);else riReplace.delete(row);draw()}
+function riToggleDrafts(on){if(!riManager())return;riDrafts=!!on;draw()}
+function riSelectReady(on){if(!riManager())return;for(const p of riPlan())if(p.status==='Ready'||p.status==='Ready as pending draft'){if(on)riExcluded.delete(p.r.row);else riExcluded.add(p.r.row)}draw()}
+function riTemplate(prefill=false){
+ if(!riManager()||(prefill&&!codeavourRegAdmin()))return toast('Not authorized');
+ const data=[riHeaders];
+ if(prefill)for(const t of riAllowedTeams()){
+  const d=t.codeavourRegistration||codeavourRegDefault(t),students=Array.from({length:3},(_,i)=>i<+d.size?(d.students[i]||{}):{});
+  data.push([t.id,t.name,t.br,d.email||'',students[0].name||'',d.age||'',d.country||'India',+d.size||1,students[0].grade||'',students[0].gender||'',d.parentsContact||'',students[1].name||'',students[1].grade||'',students[1].gender||'',students[2].name||'',students[2].grade||'',students[2].gender||'','OMOTEC','OMOTEC','OMOTEC','OMOTEC','Track '+t.trk])
+ }
+ t2DownloadCsv(prefill?'Codeavour_Registration_Teams_Template.csv':'Codeavour_Registration_Import_Template.csv',exportSafeRows(data))
+}
+function riCommit(){
+ riEnsure();if(!riManager()||riBusy||!riRows.length)return;
+ const plan=riPlan();if(riSignature!==riPlanStamp(plan)){draw();return toast('Tracker data changed. Review the refreshed preview before importing.')}
+ const chosen=plan.filter(p=>p.include);if(!chosen.length)return toast('No selected registrations are ready.');
+ const pending=chosen.filter(p=>p.validation).length,replacements=chosen.filter(p=>p.existing).length;
+ if(!confirm('Import '+chosen.length+' registrations? '+pending+' will remain pending; '+replacements+' existing records will be replaced. Team rosters, student profiles and attendance are unchanged.'))return;
+ for(const p of chosen)p.t.codeavourRegistration={...p.data,students:p.data.students.map(x=>({...x})),updatedAt:opsStamp(),updatedBy:U.n};
+ const entry={id:opsID('REGIMPORT'),date:opsStamp(),by:U.n,file:riFile,count:chosen.length,completed:chosen.length-pending,pending,replaced:replacements};
+ (S.registrationImportHistory||(S.registrationImportHistory=[])).unshift(entry);S.registrationImportHistory=S.registrationImportHistory.slice(0,50);
+ log('Competition registration CSV import: '+chosen.length+' teams; '+pending+' pending; '+replacements+' replaced');
+ riReplace.clear();riExcluded.clear();riDrafts=false;draw();toast(chosen.length+' team registrations imported')
+}
+function riTabs(){return `<div class="compact-workspace"><div class="compact-tab-row"><button class="compact-tab ${riMode==='teams'?'on':''}" onclick="riSwitch('teams')">Team Registration</button><button class="compact-tab ${riMode==='import'?'on':''}" onclick="riSwitch('import')">Import Registration CSV</button></div></div>`}
+function riBadge(status){return '<span class="pill '+(status==='Ready'?'Green':status==='Needs correction'?'Red':status==='Ready as pending draft'||status==='Incomplete details'||status==='Existing registration'?'Yellow':'Gray')+'">'+e(status)+'</span>'}
+function riPreview(){
+ const plan=riPlan();riSignature=riPlanStamp(plan);const ready=plan.filter(p=>p.include),other=plan.length-ready.length,dups=plan.filter(p=>['Duplicate CSV row','Already imported'].includes(p.status)).length;
+ return `<div class="card"><div class="quick-summary">${[['CSV rows',plan.length],['Selected to import',ready.length],['Duplicates / already imported',dups],['Not selected / needs review',other]].map(([label,n])=>`<div class="quick-stat"><b>${n}</b><span>${e(label)}</span></div>`).join('')}</div><div class="top"><label><input type="checkbox" ${riDrafts?'checked':''} onchange="riToggleDrafts(this.checked)"> Include incomplete registrations as pending drafts</label><span class="sp"></span><button class="btn g" onclick="riSelectReady(true)">Select ready</button><button class="btn g" onclick="riSelectReady(false)">Deselect all</button></div><div class="tw"><table class="gs-table"><thead><tr><th>Import</th><th>CSV row / team</th><th>Existing tracker team</th><th>Students</th><th>Registration</th><th>Validation</th></tr></thead><tbody>${plan.map(p=>`<tr><td>${['Ready','Ready as pending draft'].includes(p.status)?`<input type="checkbox" aria-label="Include row ${p.r.row}" ${p.include?'checked':''} onchange="riToggle(${p.r.row},this.checked)">`:'—'}</td><td><b>${e(p.r.teamName||p.r.teamId||'Row '+p.r.row)}</b><small>Row ${p.r.row} · ${e([p.r.track?'Track '+p.r.track:'',p.r.branch].filter(Boolean).join(' · '))}</small></td><td><select aria-label="Map registration row ${p.r.row}" onchange="riPick(${p.r.row},this.value)">${opsOption('','Choose team…',p.choice)}${opsOption('skip','Skip row',p.choice)}${p.candidates.map(t=>opsOption(t.id,t.name+' ('+t.id+') · '+t.br,p.choice)).join('')}</select></td><td>${(p.data?.students||p.r.students).filter(x=>x.name).map(x=>`<small>${e(x.name)}${x.grade?' · Grade '+e(x.grade):''}${x.gender?' · '+e(x.gender):''}</small>`).join('')||'—'}</td><td>${e(p.data?.age||p.r.age||'—')}<small>${(p.data?.email||p.r.email)?'Email provided':'Email missing'} · ${(p.data?.parentsContact||p.r.parentsContact)?'Contact provided':'Contact missing'}</small></td><td>${riBadge(p.status)}${p.existing&&!p.same&&!p.errors.length&&p.status!=='Duplicate CSV row'&&p.status!=='Skipped'?`<label style="display:block"><input type="checkbox" ${riReplace.has(p.r.row)?'checked':''} onchange="riReplacement(${p.r.row},this.checked)"> Replace saved registration</label>`:''}${[...p.errors,...(p.validation&&!p.errors.length?[p.validation]:[]),...p.warnings].map(x=>`<small>${e(x)}</small>`).join('')}</td></tr>`).join('')}</tbody></table></div></div><div class="card gs-commit"><div><b>${ready.length} selected</b><p style="margin:5px 0">${ready.filter(p=>!p.validation).length} complete · ${ready.filter(p=>p.validation).length} pending · ${ready.filter(p=>p.existing).length} replacing existing</p><small>Only registration records are changed.</small></div><button class="btn o" ${ready.length?'':'disabled'} onclick="riCommit()">Confirm Registration Import</button></div>`
+}
+function riPage(){
+ if(!riManager())return '<div class="card">Not authorized.</div>';
+ return `<h2>Competition Registration</h2>${riTabs()}<div class="card"><div class="top"><div><h3>Import team registrations</h3><p>Upload a CSV with one row per existing team. Team ID gives the most reliable match; the previous competition CSV format is also accepted.</p></div><span class="sp"></span><button class="btn g" onclick="riTemplate()">Download blank template</button>${codeavourRegAdmin()?'<button class="btn g" onclick="riTemplate(true)">Download pre-filled team template</button>':''}</div><label>Choose registration CSV <input type="file" accept=".csv,text/csv" aria-label="Registration CSV" onchange="riChooseFile(this.files[0])"></label>${riFile?`<div class="top"><span>${e(riFile)}</span><button class="btn g" onclick="riClear()">Clear file</button></div>`:''}${riBusy?'<p>Reading CSV…</p>':''}${riError?`<p class="ops-error">${e(riError)}</p>`:''}<p class="ops-note">Review the mapping and selected rows before saving. Username, password and the four partner fields from an uploaded file are ignored; the registration export uses OMOTEC for the partner fields.</p></div>${riRows.length&&!riBusy?riPreview():''}<div class="card tw"><h3>Recent registration imports</h3><table><thead><tr><th>Date</th><th>Imported by</th><th>Teams</th><th>Complete</th><th>Pending</th><th>Replaced</th></tr></thead><tbody>${(S.registrationImportHistory||[]).filter(x=>codeavourRegAdmin()||x.by===U.n).map(x=>`<tr><td>${e(opsWhen(x.date))}</td><td>${e(x.by)}</td><td>${x.count}</td><td>${x.completed}</td><td>${x.pending}</td><td>${x.replaced}</td></tr>`).join('')||'<tr><td colspan="6">No imports yet.</td></tr>'}</tbody></table></div>`
+}
+const riOverviewBefore=codeavourRegOverview;codeavourRegOverview=function(){riEnsure();return riTabs()+riOverviewBefore()};
+const riDrawBefore=draw;draw=function(){
+ if(V==='competitionregistration'&&U&&!U.mc){
+  riEnsure();if(riMode==='import'&&compactAvailable(V)&&riManager()){compactLastView.registration=V;const host=document.getElementById('m');if(host)host.innerHTML=riPage();return}
+ }
+ return riDrawBefore()
+};
+const riLoginBefore=loginUI;loginUI=function(){riOwner='';riMode='teams';riReset();return riLoginBefore()};
 
 load();setTh(TH);(async()=>{if(CLOUD){if(!CODE)return codeUI();if(await cloudLoad()){await ensureHashes();loginUI();startPoll()}return}await ensureHashes();loginUI();initSync()})();
 </script></body></html>
