@@ -83,6 +83,10 @@ canvas.sg{border:1px dashed var(--mu);border-radius:8px;touch-action:none;backgr
 /* Large touch targets for the same team session checklist on both pages. */
 .team-tap-wrap{padding:4px}.att-header{display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-bottom:12px}.att-kicker{color:var(--mu);font-size:12px;font-weight:650}.att-numberline{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}.att-total{font-size:30px;line-height:1.2;color:var(--b);font-variant-numeric:tabular-nums}.att-remaining{font-size:12px;color:var(--mu)}.att-legend{display:flex;gap:14px;align-items:center;flex-wrap:wrap;font-size:12px;color:var(--mu)}.att-legend span{display:flex;gap:6px;align-items:center}.att-dot{display:inline-block;width:10px;height:10px;background:#a6b3c3;border-radius:50%}.att-dot.good{background:#1a9b55}.att-progress{height:8px;background:var(--bd);border-radius:99px;overflow:hidden;margin-bottom:16px}.att-progress-fill{background:#199b55;display:block;height:100%;border-radius:99px;transition:width .2s}.team-tap-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(62px,1fr));gap:8px}.team-tap-button{position:relative;display:flex;justify-content:center;align-items:center;gap:5px;border-radius:10px;min-height:49px;min-width:0;padding:9px 5px;font:inherit;font-weight:750;cursor:pointer;touch-action:manipulation;transition:background .12s,transform .12s;outline-offset:2px;border:1px solid var(--bd);font-variant-numeric:tabular-nums}.team-tap-button:active:not(:disabled){transform:scale(.96)}.team-tap-button.att-checked{background:#198b4d;color:#fff;border-color:#198b4d}.team-tap-button.att-unchecked{color:var(--t);background:var(--bg)}.team-tap-button.att-unchecked[data-status="1"]{border-bottom:3px solid #8b5cf6}.team-tap-button.att-unchecked[data-status="2"]{border-bottom:3px solid #2563eb}.team-tap-button.att-unchecked[data-status="4"]{border-bottom:3px solid #ea850d}.team-tap-button.att-unchecked[data-status="5"]{border-bottom:3px solid #c89b00}.team-tap-button.att-pending:after{position:absolute;top:4px;right:4px;width:6px;height:6px;border-radius:50%;background:#f2b94b;content:""}.team-tap-button:disabled{cursor:default;opacity:.9}.att-tick{font-size:14px;line-height:1}.att-footer{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-top:16px;padding-top:14px;border-top:1px solid var(--bd)}.att-footer b{font-size:13px}.att-footer small{display:block;color:var(--mu);font-size:12px;line-height:1.4;margin-top:3px;max-width:600px}.att-actions{display:flex;gap:8px;flex-wrap:wrap}.att-actions button{min-height:39px}.att-actions button:disabled{opacity:.45;cursor:default}@media(max-width:760px){.team-tap-grid{grid-template-columns:repeat(auto-fill,minmax(51px,1fr));gap:5px}.team-tap-button{min-height:47px;font-size:13px}.att-total{font-size:26px}.att-actions{width:100%;justify-content:flex-end}.att-footer small{max-width:100%}}
 
+.gs-connect h3,.gs-commit h3{margin:0 0 5px}.gs-connect p,.gs-commit p{margin:5px 0}.gs-fields{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:12px;margin:12px 0}.gs-fields label{font-weight:650;font-size:12px;display:flex;flex-direction:column;gap:5px}.gs-fields input{width:100%;min-width:0}.gs-stat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin:12px 0}.gs-stat{background:var(--c);border:1px solid var(--bd);border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:3px}.gs-stat b{font-size:24px;color:var(--b)}.gs-stat small{color:var(--mu);font-size:12px}.gs-table{min-width:780px}.gs-table td{white-space:normal;vertical-align:top;line-height:1.4}.gs-table td small{display:block;color:var(--mu);font-size:11px;margin:3px 0;max-width:350px;overflow-wrap:anywhere}.gs-table select,.gs-new-fields input{max-width:260px;box-sizing:border-box}.gs-new-fields{display:grid;gap:5px;margin-top:7px}.gs-badge{font-size:11px;font-weight:700;border-radius:6px;padding:4px 7px;display:inline-block;max-width:300px}.gs-badge.ok{background:#dcfce7;color:#166534}.gs-badge.bad{background:#fee2e2;color:#991b1b}.gs-badge.warn{background:#fef3c7;color:#92400e}.gs-badge.neutral{background:var(--bg);color:var(--mu)}.gs-commit{position:sticky;bottom:8px;display:flex;gap:12px;justify-content:space-between;align-items:center;z-index:3;box-shadow:0 4px 24px #0002}.gs-commit button{flex-shrink:0}.gs-commit small{color:var(--mu)}.gs-table input[type=checkbox]{accent-color:#198754;width:17px;height:17px;vertical-align:middle}details summary{cursor:pointer}@media(max-width:760px){.gs-fields{grid-template-columns:1fr}.gs-commit{position:static;flex-wrap:wrap}.gs-table{min-width:700px}}
+
+.gs-upload-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:15px 0}.gs-upload{border:1px solid var(--bd);border-radius:12px;padding:14px;min-width:0;background:var(--c)}.gs-upload .top{display:flex;flex-wrap:wrap;align-items:center;gap:8px}.gs-upload p{color:var(--mu);font-size:12px;min-height:34px}.gs-file-label{display:flex;flex-direction:column;gap:5px;font-size:12px;font-weight:600;margin:8px 0}.gs-file-label input{max-width:100%;font-size:13px}.gs-file-name{display:flex;flex-wrap:wrap;align-items:center;gap:7px;color:var(--mu);overflow-wrap:anywhere}.gs-file-name .gs-badge{max-width:100%;overflow-wrap:anywhere}@media(max-width:760px){.gs-upload-grid{grid-template-columns:1fr}.gs-upload p{min-height:0}}
+
 </style><style>
 #calClassDialog::backdrop{background:rgba(15,23,42,.58)}
 #calClassDialog input,#calClassDialog select,#calClassDialog textarea{max-width:100%;box-sizing:border-box}
@@ -1238,26 +1242,26 @@ function opsTiming(s){
  return {start:fmt(start),end:fmt(end),hours:(end-start)/60};
 }
 const opsCalTeams=()=>S.teams.filter(t=>!t.arch&&opsCalManager()&&calManage(t.trk));
-function opsCalMatch(r){const all=opsCalTeams();if(r.selected)return all.find(t=>String(t.id)===r.selected)||null;const q=opsNorm(r.team),ids=all.filter(t=>opsNorm(t.id)===q),names=all.filter(t=>opsNorm(t.name)===q);return ids.length===1?ids[0]:names.length===1?names[0]:null}
+function opsCalMatch(r){const all=opsCalTeams();if(r.selected)return all.find(t=>String(t.id)===r.selected)||null;const q=opsNorm(r.team),ids=all.filter(t=>opsNorm(t.id)===q),matches=all.filter(t=>gsMatchesAlias(t,r.team));return ids.length===1?ids[0]:matches.length===1?matches[0]:null}
 function opsScheduleValidate(){
  const accepted=[];return opsScheduleRows.map(r=>{
  const team=opsCalMatch(r),date=opsDate(r.date),timing=opsTiming(r.timing),errors=[],warnings=[];
  if(!team)errors.push('Select matching team');if(!date)errors.push('Invalid date (DD/MM/YYYY or YYYY-MM-DD)');
  if(!timing)errors.push('Invalid timing (use 15:00–17:00 or 3 PM–5 PM)');
- if(!r.location.trim())errors.push('Location / Mode required');
+ const location=r.location.trim()||team?.br||'';
  if(team&&(!team.tr||!S.users.some(u=>opsNorm(u.n)===opsNorm(team.tr)&&omoTrainerEligible(u))))errors.push('Team needs an active assigned trainer');
  const hours=String(r.hours||'').trim();if(hours&&(!Number.isFinite(Number(hours))||Number(hours)<=0))errors.push('Invalid hours');
  if(date){const day=(new Date(date+'T12:00:00').getDay()+6)%7;if(r.day&&![calDays[day].toLowerCase(),calDays[day].slice(0,3).toLowerCase()].includes(opsNorm(r.day)))warnings.push('Day differs from date; date used')}
  if(timing&&hours&&Math.abs(+hours-timing.hours)>.015)warnings.push('Hours differ; calculated duration used');
  let record=null;
- if(!errors.length){record={once:true,trk:+team.trk,br:team.br,tr:team.tr,teamId:team.id,name:team.name,start:timing.start,end:timing.end,from:date,until:date,days:[(new Date(date+'T12:00:00').getDay()+6)%7],locationMode:r.location.trim(),hours:timing.hours,notes:'',importedBy:U.n,importedOn:opsStamp()};
+ if(!errors.length){record={once:true,trk:+team.trk,br:team.br,tr:team.tr,teamId:team.id,name:team.name,start:timing.start,end:timing.end,from:date,until:date,days:[(new Date(date+'T12:00:00').getDay()+6)%7],locationMode:location,hours:timing.hours,notes:'',importedBy:U.n,importedOn:opsStamp()};
  const existing=calOccurrences(calList(),date).filter(x=>!['Cancelled','Rescheduled'].includes(x.status)),all=existing.concat(accepted.filter(x=>x.from===date));
  const same=x=>(String(x.teamId||'')===String(team.id)||(!x.teamId&&opsNorm(x.name)===opsNorm(team.name)&&+x.trk===+team.trk&&opsNorm(x.br)===opsNorm(team.br)))&&x.start===record.start&&x.end===record.end;
  if(all.some(same))errors.push('Duplicate – already scheduled');
- else if(all.some(x=>(opsNorm(x.tr)===opsNorm(team.tr)||String(x.teamId||'')===String(team.id))&&x.start<record.end&&record.start<x.end))warnings.push('Overlapping trainer / team time');
+ else if(all.some(x=>(opsNorm(x.tr)===opsNorm(team.tr)||String(x.teamId||'')===String(team.id))&&x.start<record.end&&record.start<x.end))warnings.push('Overlap allowed — shared or simultaneous class');
  if(!errors.length)accepted.push(record);
  }
- return {...r,teamObj:team,dateISO:date,timingObj:timing,record,errors,warnings};
+ return {...r,location,teamObj:team,dateISO:date,timingObj:timing,record,errors,warnings};
  });
 }
 function opsScheduleClear(){opsScheduleEpoch++;opsScheduleRows=[];opsScheduleError='';opsScheduleFile='';opsScheduleOwner='';draw()}
@@ -1265,12 +1269,12 @@ async function opsScheduleChoose(el){
  if(!opsCalManager()||!el.files?.[0])return;const f=el.files[0],owner=opsUserKey(U),epoch=++opsScheduleEpoch;
  try{if(f.size>2e6)throw Error('Use a CSV file smaller than 2 MB');const rows=opsParseScheduleCSV(await f.text());if(!opsCalManager()||opsUserKey(U)!==owner||epoch!==opsScheduleEpoch)return;
  const h=(rows.shift()||[]).map(x=>opsNorm(x).replace(/[^a-z0-9]/g,'')),alias=[['srno','srnumber','serialno'],['team','teamname','teamid'],['date'],['day'],['locationmode','location','mode'],['timing','time','timeslot'],['noofhours','hours','duration']];
- const idx=alias.map(a=>h.findIndex(y=>a.includes(y)));if(idx.some(i=>i<0))throw Error('Missing required columns. Download the sample template.');
+ const idx=alias.map(a=>h.findIndex(y=>a.includes(y)));if(idx.some((i,j)=>i<0&&j!==4))throw Error('Missing required columns. Download the sample template.');
  if(rows.length>1000)throw Error('Import at most 1,000 sessions per file.');
  opsScheduleRows=rows.map((row,i)=>({row:i+2,sr:row[idx[0]]||'',team:row[idx[1]]||'',date:row[idx[2]]||'',day:row[idx[3]]||'',location:row[idx[4]]||'',timing:row[idx[5]]||'',hours:row[idx[6]]||'',selected:''}));opsScheduleError=rows.length?'':'The file has no schedule rows.';opsScheduleFile=f.name;opsScheduleOwner=owner;
  }catch(err){if(!opsCalManager()||opsUserKey(U)!==owner||epoch!==opsScheduleEpoch)return;opsScheduleRows=[];opsScheduleError=err.message;opsScheduleOwner=owner;opsScheduleFile=f.name}draw();
 }
-function opsScheduleSelect(i,team){if(!opsCalManager()||opsScheduleOwner!==opsUserKey(U)||!opsScheduleRows[i])return;opsScheduleRows[i].selected=team;draw()}
+function opsScheduleSelect(i,team){if(!opsCalManager()||opsScheduleOwner!==opsUserKey(U)||!opsScheduleRows[i])return;const key=gsCanonicalTeam(opsScheduleRows[i].team);for(const row of opsScheduleRows)if(gsCanonicalTeam(row.team)===key)row.selected=team;draw()}
 function opsScheduleCommit(){
  if(!opsCalManager()||opsScheduleOwner!==opsUserKey(U))return;const a=opsScheduleValidate(),good=a.filter(r=>!r.errors.length),bad=a.length-good.length;if(!good.length)return toast('No valid schedules to import');
  const warnings=good.filter(r=>r.warnings.length).length;
@@ -1281,7 +1285,7 @@ function opsScheduleCommit(){
 }
 function opsSchedulePanel(){
  if(!opsCalManager())return '';const owns=opsScheduleOwner===opsUserKey(U),a=owns?opsScheduleValidate():[],teams=opsCalTeams(),good=a.filter(r=>!r.errors.length).length;
- return `<div class="card ops-panel"><div class="top"><div><h3>Import Schedule CSV</h3><p>Upload date-specific sessions for existing teams. Trainer, track and reporting branch are filled automatically.</p></div><span class="sp"></span><button class="btn g" onclick="t2DownloadCsv('Schedule_Import_Template.csv',[opsCSVHeader,['1','Example Team','05/01/2027','Tuesday','School','15:00–17:00','2']])">Download sample CSV</button></div><p class="ops-note">Columns: ${opsCSVHeader.join(' · ')}. Date in DD/MM/YYYY or YYYY-MM-DD; use explicit AM/PM or 24-hour times. Imports create one-time classes.</p><div class="top"><input type="file" accept=".csv,text/csv" onchange="opsScheduleChoose(this)">${owns&&opsScheduleFile?`<span>${e(opsScheduleFile)}</span><button class="btn g" onclick="opsScheduleClear()">Clear preview</button>`:''}</div>${owns&&opsScheduleError?`<p class="ops-error">${e(opsScheduleError)}</p>`:''}${a.length?`<div class="top"><b>${good} ready · ${a.length-good} skipped / needs correction</b><button class="btn o" ${good?'':'disabled'} onclick="opsScheduleCommit()">Import ${good} sessions</button></div><div class="tw"><table><thead><tr><th>Row</th><th>CSV Team / Match</th><th>Trainer · Branch · Track</th><th>Date / Time</th><th>Location / Mode</th><th>Hours</th><th>Validation</th></tr></thead><tbody>${a.map((r,i)=>`<tr><td>${r.row}</td><td>${e(r.team)}<br><select aria-label="Match team" onchange="opsScheduleSelect(${i},this.value)">${opsOption('','Auto-match',r.selected)}${teams.map(t=>opsOption(t.id,t.name+' · '+t.br+' · Track '+t.trk,r.selected)).join('')}</select></td><td>${r.teamObj?e(r.teamObj.tr+' · '+r.teamObj.br+' · Track '+r.teamObj.trk):'Not matched'}</td><td>${e(r.dateISO||r.date)}<br>${e(r.timingObj?r.timingObj.start+' – '+r.timingObj.end:r.timing)}</td><td>${e(r.location)}</td><td>${r.timingObj?Number(r.timingObj.hours.toFixed(2)):e(r.hours)}</td><td>${r.errors.length?`<span class="ops-error">${e(r.errors.join('; '))}</span>`:r.warnings.length?`<span class="ops-warning">${e(r.warnings.join('; '))}</span>`:'✓ Ready'}</td></tr>`).join('')}</tbody></table></div>`:''}</div>`;
+ return `<div class="card ops-panel"><div class="top"><div><h3>Import Schedule CSV</h3><p>Upload date-specific sessions for existing teams. Trainer, track and reporting branch are filled automatically.</p></div><span class="sp"></span><button class="btn g" onclick="t2DownloadCsv('Schedule_Import_Template.csv',[opsCSVHeader,['1','Example Team','05/01/2027','Tuesday','School','15:00–17:00','2']])">Download sample CSV</button></div><p class="ops-note">Columns: ${opsCSVHeader.join(' · ')}. Date in DD/MM/YYYY or YYYY-MM-DD; use explicit AM/PM or 24-hour times. Imports create one-time classes. Location defaults to the team branch; overlapping sessions are allowed. Matching a team applies to all rows for that team.</p><div class="top"><input type="file" accept=".csv,text/csv" onchange="opsScheduleChoose(this)">${owns&&opsScheduleFile?`<span>${e(opsScheduleFile)}</span><button class="btn g" onclick="opsScheduleClear()">Clear preview</button>`:''}</div>${owns&&opsScheduleError?`<p class="ops-error">${e(opsScheduleError)}</p>`:''}${a.length?`<div class="top"><b>${good} ready · ${a.length-good} skipped / needs correction</b><button class="btn o" ${good?'':'disabled'} onclick="opsScheduleCommit()">Import ${good} sessions</button></div><div class="tw"><table><thead><tr><th>Row</th><th>CSV Team / Match</th><th>Trainer · Branch · Track</th><th>Date / Time</th><th>Location / Mode</th><th>Hours</th><th>Validation</th></tr></thead><tbody>${a.map((r,i)=>`<tr><td>${r.row}</td><td>${e(r.team)}<br><select aria-label="Match team" onchange="opsScheduleSelect(${i},this.value)">${opsOption('','Auto-match',r.selected)}${teams.map(t=>opsOption(t.id,t.name+' · '+t.br+' · Track '+t.trk,r.selected)).join('')}</select></td><td>${r.teamObj?e(r.teamObj.tr+' · '+r.teamObj.br+' · Track '+r.teamObj.trk):'Not matched'}</td><td>${e(r.dateISO||r.date)}<br>${e(r.timingObj?r.timingObj.start+' – '+r.timingObj.end:r.timing)}</td><td>${e(r.location)}</td><td>${r.timingObj?Number(r.timingObj.hours.toFixed(2)):e(r.hours)}</td><td>${r.errors.length?`<span class="ops-error">${e(r.errors.join('; '))}</span>`:r.warnings.length?`<span class="ops-warning">${e(r.warnings.join('; '))}</span>`:'✓ Ready'}</td></tr>`).join('')}</tbody></table></div>`:''}</div>`;
 }
 const opsPrevCalendar=calPage;calPage=function(){return opsSchedulePanel()+opsPrevCalendar()};
 const opsCalEntryOld=calEntryButton;calEntryButton=function(z){return (z.locationMode?`<br><small>📍 ${e(z.locationMode)}</small>`:'')+opsCalEntryOld(z)};
@@ -1550,6 +1554,295 @@ sg=function(t){
 };
 const teamTapT2ProgressOld=t2ProgressSubmit;t2ProgressSubmit=function(id){teamTapEnsure();if(teamTapDraft.get(id)?.size)return toast('Save session attendance before submitting track progress');return teamTapT2ProgressOld(id)};
 const teamTapLoginOld=loginUI;loginUI=function(){teamTapDraft.clear();teamTapOwner='';return teamTapLoginOld()};
+
+/* === Super Admin: local CSV import preview and confirmation === */
+const gsSourceId='1ioT0dkNr-vkNwZL8Svkq66FaBdEhyDBmW4pDnFxxnbo';
+const gsSourceURL='https://docs.google.com/spreadsheets/d/'+gsSourceId+'/edit?gid=20270103#gid=20270103';
+const gsAdmin=()=>opsAdmin()&&S.users.some(u=>opsUserKey(u)===opsUserKey(U)&&u.role==='admin'&&u.st!=='Inactive');
+const gsNorm=x=>opsNorm(x).replace(/[^a-z0-9]/g,'');
+const gsBranchKey=x=>{let n=gsNorm(x).replace(/^omotec/,'');return ['lakshmi','laxmi','lakshmicentre','laxmicentre'].includes(n)?'laxmi':n};
+const gsBranch=x=>{const a=S.br.filter(b=>gsBranchKey(b)===gsBranchKey(x));return a.length===1?a[0]:''};
+const gsTrack=x=>{const m=String(x||'').match(/(?:track\s*)?([123])\b/i);return m?+m[1]:0};
+const gsCategory=x=>['Elementary','Junior','Senior'].find(c=>gsNorm(c)===gsNorm(x))||'';
+const gsCanonicalTeam=x=>gsNorm(x)==='usgst101'?'usgs01':gsNorm(x); // the workbook's two spellings of its Track 1 USGS team
+const gsTeamKey=(track,branch,external)=>[track,gsBranchKey(branch),gsCanonicalTeam(external)].join('|');
+function gsMatchesAlias(t,external){const key=gsTeamKey(t.trk,t.br,external);return [t.id,t.name].some(x=>gsCanonicalTeam(x)===gsCanonicalTeam(external))||t.gsSourceKey===key||String((S.gsTeamMappings||{})[key]||'')===String(t.id)}
+const gsTrainers=()=>S.users.filter(omoTrainerEligible);
+const gsTrainer=x=>{const matches=gsTrainers().filter(u=>gsNorm(u.n)===gsNorm(x));return matches.length===1?matches[0].n:''};
+const gsLeads=k=>S.users.filter(u=>u.st!=='Inactive'&&(u.role==='admin'||u.role==='lead'&&(!u.trk||+u.trk===+k)));
+const gsRaw=(x)=>String(x??'').trim();
+// Stable IDs additionally prevent two identical sync records from being merged as separate rows by the tracker.
+function gsStableId(prefix,key){let a=2166136261,b=2246822519;for(let i=0;i<key.length;i++){a=Math.imul(a^key.charCodeAt(i),16777619);b=Math.imul(b^key.charCodeAt(i),3266489917)}return prefix+'-GS-'+(a>>>0).toString(16).padStart(8,'0')+(b>>>0).toString(16).padStart(8,'0')}
+
+let gsOwner='',gsEpoch=0,gsBusy=false,gsError='',gsData=null,gsChoices=new Map(),gsMeta=new Map(),gsExcluded=new Set(),gsStudents=false,gsFilter='all',gsFiles={teams:null,sessions:null};
+const gsTeamsHeader=['Branch','Course / Track','Team ID','Team Name','Student Names','Category','Schedule Summary'];
+const gsSessionsHeader=['Date','Day','Start','End','Timing','Trainer','Branch','Track','Team','Location / Mode','Hours','Trainer conflict','Category'];
+function gsResetPreview(){gsData=null;gsError='';gsChoices.clear();gsMeta.clear();gsExcluded.clear();gsStudents=false;gsFilter='all';gsPreviewSignature=''}
+function gsEnsure(){const key=U?opsUserKey(U):'';if(key!==gsOwner){gsEpoch++;gsOwner=key;gsResetPreview();gsFiles={teams:null,sessions:null};gsBusy=false}}
+function gsChooseCSV(kind,file){
+ gsEnsure();if(!gsAdmin()||!['teams','sessions'].includes(kind))return;
+ gsEpoch++;gsBusy=false;gsResetPreview();gsFiles[kind]=null;
+ if(file){if(!/\.csv$/i.test(file.name))gsError='Please select a .csv file.';else if(file.size>5*1024*1024)gsError='File is too large. Use a CSV under 5 MB.';else gsFiles[kind]=file}
+ draw()
+}
+function gsClearCSV(){if(!gsAdmin())return;gsEpoch++;gsBusy=false;gsResetPreview();gsFiles={teams:null,sessions:null};draw()}
+function gsCSVTemplate(kind){if(!gsAdmin())return;const teams=kind==='teams';t2DownloadCsv(teams?'Teams_Data_Template.csv':'Session_Data_Template.csv',[teams?gsTeamsHeader:gsSessionsHeader])}
+function gsDate(x){
+ let d=opsDate(String(x??''));if(d)return d;
+ const s=gsRaw(x),m=s.match(/^(\d{1,2})[\s\-]+([A-Za-z]{3,9})[\s,\-]+(\d{4})$/);
+ if(m){const j=['jan','feb','mar','apr','may','jun','jul','aug','sep','oct','nov','dec'].indexOf(m[2].slice(0,3).toLowerCase());if(j>=0)return opsDate(m[3]+'-'+(j+1)+'-'+m[1])}
+ if(/^\d{5}(?:\.0+)?$/.test(s)){const n=Number(s),dt=new Date(Date.UTC(1899,11,30)+n*86400000);return opsDate(dt.toISOString().slice(0,10))}
+ return '';
+}
+function gsHeaderRows(data,fields,tab){
+ if(!Array.isArray(data)||!Array.isArray(data[0])||data.length>2501)throw Error('Invalid or oversized '+tab+' CSV (maximum 2500 data rows).');
+ const headers=data[0].map(gsNorm);const idx=fields.map(f=>headers.findIndex(h=>f[1].map(gsNorm).includes(h)));
+ const missing=fields.filter((f,i)=>f[2]&&idx[i]<0).map(f=>f[0]);
+ if(missing.length)throw Error('Required columns missing in '+tab+': '+missing.join(', '));
+ return {idx,rows:data.slice(1).map((row,i)=>({row:i+2,values:idx.map(j=>j<0?'':gsRaw(row?.[j]))})).filter(x=>x.values.some(Boolean))};
+}
+function gsParse(payload){
+ if(!payload||payload.ok!==true||payload.version!==1||payload.sourceId!==gsSourceId)throw Error('Invalid CSV import data.');
+ const tmFields=[
+ ['Branch',['Branch','Reporting Branch','Centre','Center'],true],['Track',['Course / Track','Track','Track Name','Course Name'],true],['Team ID',['Team ID','Team Code'],false],['Team Name',['Team Name','Team'],false],['Student Names',['Student Names','Student Name','Students'],false],['Category',['Category','Age Category'],false],['Trainer',['Trainer','Trainer Name','Mentor'],false]];
+ const scFields=[
+ ['Date',['Date','Session Date','Class Date'],true],['Day',['Day'],false],['Start',['Start','Start Time','From'],false],['End',['End','End Time','To'],false],['Timing',['Timing','Time','Time Slot'],false],['Trainer',['Trainer','Trainer Name','Mentor'],false],['Branch',['Branch','Reporting Branch','Centre','Center'],false],['Track',['Track','Track Name','Course / Track','Course Name'],false],['Team',['Team','Team Name','Team ID','Team Code'],true],['Location / Mode',['Location / Mode','Location','Mode','Venue'],false],['Hours',['Hours','No. of Hours','Duration'],false],['Trainer conflict',['Trainer conflict','Conflict'],false],['Category',['Category','Age Category'],false]];
+ const teamResult=gsHeaderRows(payload.teams||[gsTeamsHeader],tmFields,'Teams Data');
+ const sessionResult=gsHeaderRows(payload.sessions||[gsSessionsHeader],scFields,'Session Data');
+ if(teamResult.idx[2]<0&&teamResult.idx[3]<0)throw Error('Teams Data needs Team ID or Team Name.');
+ if(sessionResult.idx[4]<0&&(sessionResult.idx[2]<0||sessionResult.idx[3]<0))throw Error('Session Data needs Timing or both Start and End.');
+ const tmRows=teamResult.rows,scRows=sessionResult.rows;
+ const groups=new Map(),warnings=[];
+ const get=(track,branch,ext)=>{const key=gsTeamKey(track,branch,ext);if(!groups.has(key))groups.set(key,{key,track,branch,external:ext,aliases:new Set(),name:'',cat:'',names:[],sourceRows:[],sourceTrainers:new Set(),scheduleRows:[]});const g=groups.get(key);g.aliases.add(ext);return g};
+ for(const x of tmRows){const [branch,trk,id,name,names,cat,trainer]=x.values,ext=id||name,track=gsTrack(trk);if(!track||!branch||!ext){warnings.push('Teams Data row '+x.row+': missing track, branch or Team ID.');continue}
+  const g=get(track,branch,ext);g.sourceRows.push(x.row);if(name){g.name=name;g.aliases.add(name)}if(cat)g.cat=gsCategory(cat)||cat;if(trainer)g.sourceTrainers.add(trainer);
+  for(const raw of names.split(/\r?\n/).map(v=>v.trim()).filter(Boolean)){
+    const backout=/\(\s*(?:back\s*out|backed\s*out|withdrawn)\s*\)$/i.test(raw),person=raw.replace(/\s*\(\s*(?:back\s*out|backed\s*out|withdrawn)\s*\)$/i,'').trim();
+    if(!person)continue;const old=g.names.find(n=>gsNorm(n.name)===gsNorm(person));if(old){if(backout)old.backout=true}else g.names.push({name:person,backout});
+  }
+ }
+ const sessions=[];
+ for(const x of scRows){
+  const [rawDate,day,start,end,timing,trainer,rawBranch,trk,ext,location,hours,sourceConflict,cat]=x.values;
+  let track=gsTrack(trk),branch=rawBranch,key='',parseError='';
+  if(!ext&&!rawDate&&!trainer)continue;
+  const eqName=v=>gsCanonicalTeam(v)===gsCanonicalTeam(ext);
+  // A schedule can refer to a source Team ID, alias, or name. Missing branch/track may
+  // be inferred only from one unambiguous source or existing tracker team.
+  let g=null;
+  if(ext){
+   const hints=[...groups.values()].filter(z=>(!track||z.track===track)&&(!branch||gsBranchKey(z.branch)===gsBranchKey(branch))&&[z.external,z.name,...z.aliases].some(eqName));
+   if(hints.length===1){g=hints[0];track=g.track;branch=g.branch}
+   else if(hints.length>1)parseError='Team matches multiple source entries; specify Track and Branch';
+   if(!g&&!parseError){
+    const matches=S.teams.filter(t=>!t.arch&&(!track||+t.trk===track)&&(!branch||gsBranchKey(t.br)===gsBranchKey(branch))&&gsMatchesAlias(t,ext));
+    if(matches.length===1){const t=matches[0];track=+t.trk;branch=t.br;g=get(track,branch,t.id);g.aliases.add(ext);if(!g.name)g.name=t.name;if(!g.cat)g.cat=t.cat;if(t.tr)g.sourceTrainers.add(t.tr)}
+    else if(matches.length>1)parseError='Team matches multiple tracker teams; specify Track and Branch';
+    else if(track&&branch)g=get(track,branch,ext);
+   }
+   if(!g&&!parseError)parseError='No unique team found; add Track and Branch or upload Teams Data';
+  }else parseError='Team is missing';
+  if(g){key=g.key;g.aliases.add(ext);if(trainer)g.sourceTrainers.add(trainer);if(!g.cat&&cat)g.cat=gsCategory(cat)||cat;g.scheduleRows.push(x.row)}
+  const date=gsDate(rawDate),time=opsTiming(start&&end?start+' – '+end:timing);
+  sessions.push({row:x.row,key,ext,branch,track,rawDate,date,day,trainer,start:time?.start||'',end:time?.end||'',hours:time?.hours||0,sourceHours:hours,location,sourceConflict,rawTiming:timing||start+' – '+end,cat,parseError});
+ }
+ return {groups:[...groups.values()],sessions,warnings,fetchedAt:payload.fetchedAt||opsStamp(),hasSessions:!!payload.sessions,files:payload.files||[]};
+}
+
+function gsCandidateTeams(g){
+ const b=gsBranch(g.branch);return S.teams.filter(t=>!t.arch&&+t.trk===g.track&&b&&gsBranchKey(t.br)===gsBranchKey(b))
+}
+function gsAutoMatch(g){
+ const list=gsCandidateTeams(g),old=(S.gsTeamMappings||{})[g.key];
+ if(old&&list.some(t=>t.id===old))return old;
+ const names=new Set([...g.aliases,g.external,g.name].filter(Boolean).map(gsCanonicalTeam));
+ const found=list.filter(t=>[t.id,t.name].some(v=>names.has(gsCanonicalTeam(v))));return found.length===1?found[0].id:'';
+}
+function gsGroupChoice(g){return gsChoices.has(g.key)?gsChoices.get(g.key):gsAutoMatch(g)}
+function gsNewMeta(g){
+ const base={name:g.name||g.external,cat:gsCategory(g.cat),trainer:'',lead:''};
+ const trainers=[...g.sourceTrainers].map(gsTrainer).filter(Boolean);if(new Set(trainers).size===1)base.trainer=trainers[0];
+ return {...base,...gsMeta.get(g.key)};
+}
+function gsSelectTeam(i,val){if(!gsAdmin()||!gsData?.groups[i])return;gsChoices.set(gsData.groups[i].key,val);draw()}
+function gsSetMeta(i,k,val){if(!gsAdmin()||!gsData?.groups[i]||!['name','cat','trainer','lead'].includes(k))return;const g=gsData.groups[i];gsMeta.set(g.key,{...gsNewMeta(g),[k]:val});draw()}
+function gsSelectStudentImport(value){if(!gsAdmin())return;gsStudents=!!value;draw()}
+function gsSetConflict(row,allow){if(!gsAdmin())return;if(allow)gsExcluded.delete(row);else gsExcluded.add(row);draw()}
+function gsSetIncluded(row,allow){if(!gsAdmin())return;if(allow)gsExcluded.delete(row);else gsExcluded.add(row);draw()}
+function gsAllConflict(value){
+ if(!gsAdmin()||!gsData)return;const p=gsPlan();
+ for(const r of p.sessions.filter(x=>x.conflicts.length&&!x.error&&!x.duplicate)){if(value)gsExcluded.delete(r.row);else gsExcluded.add(r.row)}draw()
+}
+function gsSetFilter(v){if(!gsAdmin())return;gsFilter=v;draw()}
+function gsPlan(){
+ const groups=gsData?.groups||[],raw=gsData?.sessions||[],mapped=new Map(),teamRows=[],claimed=new Map(),names=new Map();
+ for(const g of groups){
+  const choice=gsGroupChoice(g),b=gsBranch(g.branch),meta=gsNewMeta(g);let err='',team=null;
+  if(!b)err='Reporting branch not found in tracker';
+  else if(choice==='new'){
+   const name=gsRaw(meta.name);if(!name||!gsCategory(meta.cat)||!gsTrainer(meta.trainer)||!gsLeads(g.track).some(u=>u.n===meta.lead))err='Choose team name, category, active trainer and lead';
+   else if(S.teams.some(t=>gsNorm(t.name)===gsNorm(name)))err='Team name already exists (including archived teams); map or restore it';
+   else{team={id:'preview:'+g.key,name,trk:g.track,br:b,tr:gsTrainer(meta.trainer),pl:meta.lead,cat:gsCategory(meta.cat),new:true,sourceKey:g.key};if(!names.has(gsNorm(name)))names.set(gsNorm(name),[]);names.get(gsNorm(name)).push(g.key)}
+  }else if(choice){team=gsCandidateTeams(g).find(t=>t.id===choice)||null;if(!team)err='Selected team is no longer available'}
+  else err='Select an existing team or explicitly create a new one';
+  if(team){const claim=String(team.id);if(!claimed.has(claim))claimed.set(claim,[]);claimed.get(claim).push(g.key)}
+  const r={g,choice,b,meta,team,error:err};teamRows.push(r);mapped.set(g.key,r);
+ }
+ for(const r of teamRows)if(r.team&&(claimed.get(String(r.team.id))||[]).length>1)r.error='Two CSV teams map to the same tracker team';
+ for(const r of teamRows)if(r.team?.new&&(names.get(gsNorm(r.team.name))||[]).length>1)r.error='Duplicate new team name in preview';
+ const sessionRows=[],seen=new Map();
+ const occurrenceMap=new Map();
+ const occurrences=date=>{if(!occurrenceMap.has(date))occurrenceMap.set(date,calOccurrences(calList(),date));return occurrenceMap.get(date)};
+ const sameTeam=(x,t)=>String(x.teamId||'')===String(t.id)||(!x.teamId&&gsNorm(x.name)===gsNorm(t.name)&&+x.trk===+t.trk&&gsBranchKey(x.br)===gsBranchKey(t.br));
+ const active=x=>!['Cancelled','Rescheduled'].includes(x.status);
+ const overlap=(a,b)=>a.start<b.end&&b.start<a.end;
+ const sourceSlots=new Set(raw.filter(r=>r.key&&r.date&&r.start&&r.end).map(r=>[r.key,r.date,r.start,r.end].join('|')));
+ for(const r of raw){
+  const map=mapped.get(r.key),team=map&&!map.error?map.team:null,tr=gsTrainer(r.trainer||team?.tr),slot=[r.key,r.date,r.start,r.end].join('|');
+  const warnings=[],conflicts=[];let error='',duplicate='',record=null;
+  if(r.parseError)error=r.parseError;else if(!r.key||!team)error=map?.error||'Team mapping required';
+  else if(!r.date||!r.start||!r.end||r.start>=r.end)error='Invalid date or timing';
+  else if(!tr)error='Trainer is missing, inactive or ambiguous in tracker';
+  if(!error){
+   const day=(new Date(r.date+'T12:00:00').getDay()+6)%7;
+   if(r.day&&![opsNorm(calDays[day]),opsNorm(calDays[day].slice(0,3))].includes(opsNorm(r.day)))warnings.push('Day differs; date used');
+   if(r.sourceHours&&(!Number.isFinite(+r.sourceHours)||Math.abs(+r.sourceHours-r.hours)>.02))warnings.push('Hours calculated from start/end');
+   if(!r.trainer)warnings.push('Assigned team trainer used');else if(gsNorm(team.tr)!==gsNorm(tr))warnings.push('CSV trainer differs from assigned team trainer; CSV trainer used for this class');
+   const location=r.location||team.br;
+   record={once:true,trk:+team.trk,br:team.br,tr,teamId:team.id,name:team.name,start:r.start,end:r.end,from:r.date,until:r.date,days:[day],locationMode:location,hours:r.hours,notes:'',sheetSync:{sourceId:gsSourceId,teamKey:r.key,slotKey:slot}};
+   const ex=occurrences(r.date);
+   // Includes cancelled/rescheduled occurrences to avoid reviving them.
+   const direct=calList().find(z=>z.sheetSync?.sourceId===gsSourceId&&z.sheetSync?.slotKey===slot);
+   const exact=ex.find(z=>sameTeam(z,team)&&z.start===r.start&&z.end===r.end);
+   // The series' original start/end still identify a manually edited, cancelled or shifted occurrence.
+   const original=calList().find(z=>sameTeam(z,team)&&z.start===r.start&&z.end===r.end&&(z.once?z.from===r.date:(z.days||[]).includes(day)&&z.from<=r.date&&(!z.until||z.until>=r.date)));
+   const dup=direct||exact||original;
+   if(dup)duplicate='Already in tracker'+([direct,exact,original].some(z=>z&&gsNorm(z.tr)!==gsNorm(tr))?' (trainer differs; kept existing)':'');
+   else if(seen.has(slot))duplicate='Repeated source row '+seen.get(slot);
+   else{
+    seen.set(slot,r.row);
+    for(const z of ex.filter(active))if(overlap(record,z)&&(gsNorm(z.tr)===gsNorm(tr)||sameTeam(z,team)))conflicts.push('Tracker: '+(z.name||z.teamId||'class')+' '+z.start+'–'+z.end+(gsNorm(z.tr)===gsNorm(tr)?' · '+z.tr:' · same team'));
+   }
+  }
+  sessionRows.push({...r,location:record?.locationMode||r.location,team,record,tr,slot,error,duplicate,conflicts,warnings});
+ }
+ // Mark all conflicting source rows, not merely the second one.
+ const eligible=sessionRows.filter(r=>r.record&&!r.error&&!r.duplicate);
+ for(let i=0;i<eligible.length;i++)for(let j=i+1;j<eligible.length;j++){
+  const a=eligible[i],b=eligible[j];if(a.date!==b.date||!overlap(a.record,b.record))continue;
+  const sameTrainer=gsNorm(a.tr)===gsNorm(b.tr),sameT=a.team.id===b.team.id;if(!sameTrainer&&!sameT)continue;
+  const type=sameT?'Same team overlap':a.start===b.start&&a.end===b.end?'Possible shared trainer slot':'Trainer overlap';
+  a.conflicts.push(type+': '+b.ext+' '+b.start+'–'+b.end);b.conflicts.push(type+': '+a.ext+' '+a.start+'–'+a.end);
+ }
+ for(const r of eligible)if(/overlap|conflict/i.test(r.sourceConflict)&&!/^\s*(no|not|none|without|false)\b/i.test(r.sourceConflict)&&!r.conflicts.length)r.conflicts.push('CSV flags trainer overlap');
+ for(const r of sessionRows)r.include=!!r.record&&!r.error&&!r.duplicate&&!gsExcluded.has(r.row);
+ const studentRows=[],studentSeen=new Set();
+ for(const r of teamRows){const t=r.team&&!r.error?r.team:null;for(const n of r.g.names){
+  let error='',duplicate='',warn='';const cat=t&&gsCategory(t.cat),tr=t&&gsTrainer(t.tr),key=t?[t.trk,gsBranchKey(t.br),gsNorm(n.name)].join('|'):'';
+  if(!t)error='Team mapping required';else if(!cat||!tr)error='Team requires valid category and trainer';
+  else{const matches=psList().filter(p=>+p.trk===+t.trk&&gsBranchKey(p.br)===gsBranchKey(t.br)&&gsNorm(p.name)===gsNorm(n.name));
+   if(matches.length){duplicate='Existing student';if(matches.some(p=>!!p.backout!==!!n.backout))warn='Backout status differs; tracker kept unchanged'}
+   else if(studentSeen.has(key))duplicate='Repeated name in source';else studentSeen.add(key);
+  }
+  studentRows.push({name:n.name,backout:n.backout,team:t,ext:r.g.external,cat,tr,error,duplicate,warn,include:gsStudents&&!error&&!duplicate})
+ }}
+ // Old imported slots missing from the sheet are retained, never silently cancelled/deleted.
+ const retained=gsData?.hasSessions?calList().filter(z=>z.sheetSync?.sourceId===gsSourceId&&!sourceSlots.has(z.sheetSync.slotKey)):[];
+ return {teams:teamRows,sessions:sessionRows,students:studentRows,retained,newTeams:teamRows.filter(r=>r.team?.new&&!r.error),readySessions:sessionRows.filter(r=>r.include),readyStudents:studentRows.filter(r=>r.include)};
+}
+function gsPlanSig(plan){
+ return JSON.stringify({t:plan.teams.map(r=>[r.g.key,r.team?.id||'',r.error,r.team?.new?r.team:null]),s:plan.sessions.map(r=>[r.row,r.record?.sheetSync.slotKey||'',r.team?.id||'',r.tr,r.error,r.duplicate,r.conflicts,r.include]),p:plan.students.map(r=>[r.name,r.team?.id||'',r.error,r.duplicate,r.include]),retained:plan.retained.map(r=>r.id)})
+}
+let gsPreviewSignature='';
+function gsReadyPlan(){const p=gsPlan();gsPreviewSignature=gsPlanSig(p);return p}
+async function gsPreviewCSV(){
+ gsEnsure();if(!gsAdmin()||gsBusy)return;
+ if(!gsFiles.teams&&!gsFiles.sessions)return toast('Select at least one CSV file');
+ const files={...gsFiles},owner=gsOwner,epoch=++gsEpoch;gsResetPreview();gsBusy=true;draw();
+ try{
+  const payload={ok:true,version:1,sourceId:gsSourceId,fetchedAt:opsStamp(),files:[]};
+  for(const kind of ['teams','sessions'])if(files[kind]){
+   const raw=await files[kind].text();
+   if(raw.includes('\u0000'))throw Error('Invalid CSV encoding. Export using CSV (UTF-8).');
+   const rows=opsParseScheduleCSV(raw);
+   if(!rows.length)throw Error('Empty CSV: '+files[kind].name);
+   payload[kind]=rows;payload.files.push(files[kind].name);
+  }
+  if(!gsAdmin()||gsOwner!==owner||gsEpoch!==epoch)return;
+  gsData=gsParse(payload);
+ }catch(err){if(gsOwner===owner&&gsEpoch===epoch){gsError=String(err?.message||'Could not read CSV')}}
+ finally{if(gsOwner===owner&&gsEpoch===epoch){gsBusy=false;draw()}}
+}
+function gsSelectReady(value){
+ if(!gsAdmin()||!gsData)return;
+ for(const r of gsPlan().sessions){if(r.error||r.duplicate)continue;if(!value){gsExcluded.add(r.row)}else gsExcluded.delete(r.row)}
+ draw()
+}
+function gsCommit(){
+ gsEnsure();if(!gsAdmin()||!gsData||gsBusy)return;let plan=gsPlan();
+ if(gsPreviewSignature!==gsPlanSig(plan)){draw();return toast('Tracker data changed after preview. Review the refreshed results before importing.')}
+ if(teamTapPending()||psQuickPending())return toast('Save pending session checkboxes before importing.');
+ const mapCount=plan.teams.filter(r=>r.team&&!r.error&&(S.gsTeamMappings||{})[r.g.key]!==r.team.id).length;
+ if(!(plan.newTeams.length||plan.readySessions.length||plan.readyStudents.length||mapCount))return toast('Nothing new to import. Existing records are retained.');
+ const msg='Import '+plan.newTeams.length+' new teams, '+plan.readySessions.length+' calendar sessions and '+plan.readyStudents.length+' new student registrations? Existing attendance, team roles, approvals, and cancelled/shifted schedules will not be overwritten.';
+ if(!confirm(msg))return;
+ const nextIDs={},teamsAdded=[],newSessions=[],newStudents=[],maps={...(S.gsTeamMappings||{})};
+ // Reserve IDs using the existing per-track format before changing state.
+ const used=new Set(S.teams.map(t=>t.id));for(const r of plan.newTeams){
+  const t=r.team,k=t.trk;let n=Math.max(0,...S.teams.filter(z=>+z.trk===k).map(z=>parseInt(String(z.id).split('-')[1])||0))+1,id;
+  do{id='T'+k+'-'+String(n++).padStart(2,'0')}while(used.has(id));used.add(id);nextIDs[t.id]=id;
+  const count=Number(S.CFG.n[k])||40,date=gsData.sessions.filter(x=>x.key===r.g.key&&x.date).map(x=>x.date).sort()[0]||today();
+  teamsAdded.push({id,name:t.name,trk:k,cat:t.cat,br:t.br,tr:t.tr,pl:t.pl,start:date,ap:k<3?'Pending':'',pr:k===1?'Not Started':'',r1:k>1?'Not Started':'',r2:k===3?'Not Started':'',s:Array(Math.max(1,Math.min(200,Math.floor(count)))).fill(0),sd:{},arch:0,st:[],students:[],lmsBatch:'',mst:{},gsSourceKey:r.g.key});
+ }
+ for(const r of plan.teams)if(r.team&&!r.error)maps[r.g.key]=nextIDs[r.team.id]||r.team.id;
+ for(const r of plan.readySessions)newSessions.push({...r.record,teamId:nextIDs[r.record.teamId]||r.record.teamId,id:gsStableId('CAL',r.slot),importedBy:U.n,importedOn:opsStamp()});
+ for(const r of plan.readyStudents)newStudents.push({id:gsStableId('PS',[r.team.trk,gsBranchKey(r.team.br),gsNorm(r.name)].join('|')),name:r.name,trk:r.team.trk,br:r.team.br,tr:r.tr,cat:r.cat,school:'',grade:'',date:today(),sessions:Array.from({length:5},()=>({status:'Not Started',date:'',remarks:''})),approved:false,...(r.backout?{backout:{reason:'Marked backout in CSV',date:today(),by:U.n,previousTeam:''}}:{}),gsSourceId:gsSourceId});
+ S.teams.push(...teamsAdded);calList().push(...newSessions);psList().push(...newStudents);S.gsTeamMappings=maps;
+ const summary={id:opsID('SYNC'),date:opsStamp(),by:U.n,files:(gsData.files||[]).slice(),teams:teamsAdded.length,sessions:newSessions.length,students:newStudents.length,mapped:mapCount,duplicates:plan.sessions.filter(s=>s.duplicate).length,skipped:plan.sessions.length-newSessions.length,conflicts:plan.sessions.filter(s=>s.conflicts.length).length};
+ (S.gsSyncHistory||(S.gsSyncHistory=[])).unshift(summary);S.gsSyncHistory=S.gsSyncHistory.slice(0,60);
+ log('CSV import: '+summary.teams+' teams, '+summary.sessions+' sessions, '+summary.students+' students; '+summary.mapped+' team mappings');
+ // Preserve existing tracker-side data. Refresh current snapshot to show imported rows as duplicates.
+ gsChoices.clear();gsMeta.clear();gsExcluded.clear();gsStudents=false;draw();
+ toast('Import saved: '+summary.sessions+' sessions, '+summary.teams+' teams, '+summary.students+' students. Wait for tracker server sync.');
+}
+function gsTeamControls(r,i){
+ const {g,choice,meta}=r,opts=gsCandidateTeams(g);
+ return `<select aria-label="Map ${e(g.external)}" onchange="gsSelectTeam(${i},this.value)">${opsOption('','Choose team…',choice)}${opts.map(t=>opsOption(t.id,t.name+' ('+t.id+')',choice)).join('')}${opsOption('new','+ Create new team',choice)}</select>${choice==='new'?`<div class="gs-new-fields"><input aria-label="Team name" value="${e(meta.name)}" onchange="gsSetMeta(${i},'name',this.value)"><select aria-label="Category" onchange="gsSetMeta(${i},'cat',this.value)">${opsOption('','Category…',meta.cat)}${['Elementary','Junior','Senior'].map(c=>opsOption(c,c,meta.cat)).join('')}</select><select aria-label="Trainer" onchange="gsSetMeta(${i},'trainer',this.value)">${opsOption('','Trainer…',meta.trainer)}${gsTrainers().map(u=>opsOption(u.n,u.n,meta.trainer)).join('')}</select><select aria-label="Lead" onchange="gsSetMeta(${i},'lead',this.value)">${opsOption('','Lead…',meta.lead)}${gsLeads(g.track).map(u=>opsOption(u.n,u.n,meta.lead)).join('')}</select></div>`:''}`
+}
+function gsBadge(label,kind){return `<span class="gs-badge ${kind}">${e(label)}</span>`}
+function gsPreviewPage(){
+ const p=gsReadyPlan(),valid=p.sessions.filter(r=>!r.error&&!r.duplicate),conflicts=valid.filter(r=>r.conflicts.length),dups=p.sessions.filter(r=>r.duplicate),errors=p.sessions.filter(r=>r.error);
+ const filtered=p.sessions.filter(r=>gsFilter==='all'||gsFilter==='ready'&&r.include||gsFilter==='conflict'&&r.conflicts.length||gsFilter==='duplicate'&&r.duplicate||gsFilter==='error'&&r.error);
+ return `<div class="gs-stat-grid">${[['Source sessions',p.sessions.length],['Ready to import',p.readySessions.length],['Already recorded',dups.length],['Overlapping sessions',conflicts.length],['Needs correction',errors.length]].map(([label,n])=>`<div class="gs-stat"><b>${n}</b><small>${label}</small></div>`).join('')}</div>
+ <div class="card"><div class="top"><div><h3>1. Team mapping</h3><p>Match each CSV team to an existing tracker team. Create only when a team genuinely does not exist.</p></div><span class="sp"></span><b>${p.teams.filter(r=>r.team&&!r.error).length}/${p.teams.length} mapped</b></div><div class="tw"><table class="gs-table"><thead><tr><th>CSV team</th><th>Track · branch</th><th>Students</th><th>Tracker mapping</th><th>Validation</th></tr></thead><tbody>${p.teams.map((r,i)=>`<tr><td><b>${e(r.g.external)}</b>${r.g.name?`<small>${e(r.g.name)}</small>`:''}${r.g.aliases.size>1?`<small>Aliases: ${e([...r.g.aliases].join(', '))}</small>`:''}</td><td>Track ${r.g.track}<small>${e(r.g.branch)}</small></td><td>${r.g.names.length}</td><td>${gsTeamControls(r,i)}</td><td>${r.error?gsBadge(r.error,'bad'):gsBadge(r.team.new?'Create new':'Mapped','ok')}</td></tr>`).join('')}</tbody></table></div></div>
+ <div class="card"><div class="top"><div><h3>2. Schedule preview</h3><p>Duplicates are skipped. Overlapping team or trainer sessions are included by default; you can untick any class.</p></div><span class="sp"></span><select onchange="gsSetFilter(this.value)">${[['all','All rows'],['ready','Ready to import'],['conflict','Overlapping sessions'],['duplicate','Duplicates'],['error','Needs correction']].map(([k,label])=>opsOption(k,label,gsFilter)).join('')}</select><button class="btn g" ${conflicts.length?'':'disabled'} onclick="gsAllConflict(true)">Allow all overlaps</button><button class="btn g" onclick="gsAllConflict(false)">Skip overlaps</button><button class="btn g" onclick="gsSelectReady(true)">Select ready</button><button class="btn g" onclick="gsSelectReady(false)">Deselect all</button></div><div class="tw"><table class="gs-table"><thead><tr><th>Include</th><th>Team</th><th>Date / timing</th><th>Trainer / location</th><th>Validation</th></tr></thead><tbody>${filtered.map(r=>`<tr><td>${r.error||r.duplicate?'—':r.conflicts.length?`<label><input type="checkbox" ${r.include?'checked':''} onchange="gsSetConflict(${r.row},this.checked)"> Allow</label>`:`<input aria-label="Include row ${r.row}" type="checkbox" ${r.include?'checked':''} onchange="gsSetIncluded(${r.row},this.checked)">`}</td><td>${e(r.ext)}<small>${e(r.team?.name||r.branch)} · Row ${r.row}</small></td><td>${e(r.date||r.rawDate)}<small>${e(r.start&&r.end?r.start+' – '+r.end:r.rawTiming)} · ${Number(r.hours.toFixed(2))}h</small></td><td>${e(r.tr||r.trainer)}<small>${e(r.location||'Not specified')}</small></td><td>${r.error?gsBadge(r.error,'bad'):r.duplicate?gsBadge(r.duplicate,'neutral'):r.conflicts.length?gsBadge(r.include?'Overlap allowed':'Overlap skipped','warn'):gsBadge(r.include?'Ready':'Skipped','ok')}${[...r.conflicts,...r.warnings].map(x=>`<small>${e(x)}</small>`).join('')}</td></tr>`).join('')||'<tr><td colspan="5">No matching rows.</td></tr>'}</tbody></table></div></div>
+ <div class="card"><h3>3. Student registration (optional)</h3><label><input type="checkbox" ${gsStudents?'checked':''} onchange="gsSelectStudentImport(this.checked)"> Add missing students from mapped teams</label><p>Existing students, session records, withdrawal status and team rosters are not overwritten. New backouts are recorded as withdrawn; students remain independent of team rosters.</p><details><summary>Preview ${p.students.length} student rows · ${p.readyStudents.length} ready</summary><div class="tw"><table class="gs-table"><tr><th>Student</th><th>CSV team</th><th>Status</th><th>Validation</th></tr>${p.students.map(r=>`<tr><td>${e(r.name)}</td><td>${e(r.ext)}</td><td>${r.backout?'Backed Out':'Active'}</td><td>${e(r.error||r.duplicate||'Ready')}${r.warn?`<small>${e(r.warn)}</small>`:''}</td></tr>`).join('')||'<tr><td colspan="4">No names provided.</td></tr>'}</table></div></details></div>
+ ${p.retained.length?`<div class="card"><h3>Previously imported slots not in this file</h3><p>${p.retained.length} stored sessions were not in the uploaded session file. They have been retained. Review or cancel them in the calendar if the schedule changed.</p><details><summary>View retained sessions</summary>${p.retained.map(z=>`<p>${e(z.name)} · ${e(z.from)} ${e(z.start)}–${e(z.end)} · ${e(z.tr)}</p>`).join('')}</details></div>`:''}
+ ${gsData.warnings.length?`<div class="card"><h3>Source row warnings</h3>${gsData.warnings.map(x=>`<p>${e(x)}</p>`).join('')}</div>`:''}
+ <div class="card gs-commit"><div><h3>4. Confirm import</h3><p><b>${p.newTeams.length}</b> new teams · <b>${p.readySessions.length}</b> new classes · <b>${p.readyStudents.length}</b> new student registrations</p><small>Only selected, valid additions and team mappings are saved.</small></div><button class="btn o" onclick="gsCommit()" ${p.teams.some(r=>r.team&&!r.error&&(S.gsTeamMappings||{})[r.g.key]!==r.team.id)||p.readySessions.length||p.readyStudents.length?'':'disabled'}>Confirm Import</button></div>`
+}
+function gsFileCard(kind,title,description){
+ const f=gsFiles[kind];
+ return `<div class="gs-upload"><div class="top"><b>${e(title)}</b><span class="sp"></span><button type="button" class="btn g" onclick="gsCSVTemplate('${kind}')">Download template</button></div><p>${e(description)}</p><label class="gs-file-label">${f?'Replace CSV':'Choose CSV'}<input type="file" accept=".csv,text/csv" aria-label="${e(title)}" onchange="gsChooseCSV('${kind}',this.files[0])"></label><div class="gs-file-name">${f?gsBadge(f.name,'ok'):'No file selected'}${f?` <button class="btn g" onclick="gsChooseCSV('${kind}',null)">Remove</button>`:''}</div></div>`
+}
+function gsPage(){
+ gsEnsure();if(!gsAdmin())return '<div class="card">Super Admin only.</div>';
+ return `<h2>CSV Import – Teams & Schedule</h2><div class="card gs-connect"><div class="top"><div><h3>Import from your Codeavour master spreadsheet</h3><p>Upload one or both CSV exports. No Apps Script connection required.</p></div><span class="sp"></span><a class="btn g ops-link" href="${gsSourceURL}" target="_blank" rel="noopener noreferrer">Open Google Sheet</a></div><div class="gs-upload-grid">${gsFileCard('teams','Teams Data CSV','Team IDs, names, categories and optional student registrations.')}${gsFileCard('sessions','Session Data CSV','Dates, trainer, team, timings and location. Simple schedule CSVs are also supported.')}</div><div class="top"><button class="btn o" ${gsBusy||(!gsFiles.teams&&!gsFiles.sessions)?'disabled':''} onclick="gsPreviewCSV()">${gsBusy?'Reading CSV…':'Preview Import'}</button><button class="btn g" onclick="gsClearCSV()">Clear files</button>${gsData?`<span>Previewed ${e(opsWhen(gsData.fetchedAt))}</span>`:''}</div><p class="ops-note">Export each spreadsheet tab as a separate CSV (UTF-8). No records are saved until you confirm the import. Existing attendance and progress are not overwritten.</p>${gsError?`<p class="ops-error">${e(gsError)}</p>`:''}</div>${gsData?gsPreviewPage():''}<div class="card tw"><h3>Import history</h3><table><tr><th>Date</th><th>By</th><th>Files</th><th>Teams</th><th>Classes</th><th>Students</th><th>Skipped classes</th></tr>${(S.gsSyncHistory||[]).map(r=>`<tr><td>${e(opsWhen(r.date))}</td><td>${e(r.by)}</td><td>${e((r.files||[]).join(', ')||'Previous import')}</td><td>${r.teams}</td><td>${r.sessions}</td><td>${r.students}</td><td>${r.skipped}</td></tr>`).join('')||'<tr><td colspan="7">No imports yet.</td></tr>'}</table></div>`
+}
+NAV.push(['googlesync','CSV Import','admin']);
+compactGroups.find(g=>g.id==='classes').views.push('googlesync');
+compactLabels.googlesync='CSV Import';
+const gsDrawOld=draw;draw=function(){
+ if(V==='googlesync'&&U&&!U.mc){
+  gsEnsure();compactLastView.classes=V;
+  const host=$('#m');if(host)host.innerHTML=compactWorkspaceTabs()+gsPage();
+  const top=document.querySelector('main > .top');let bell=$('#opsBell');
+  if(top&&opsStaff()){if(!bell){bell=document.createElement('button');bell.className='btn g';bell.id='opsBell';bell.onclick=()=>{V='announcements';TID=null;shell()};top.prepend(bell)}bell.textContent='🔔 Notifications'+(opsUnread()?' ('+opsUnread()+')':'')}
+  return
+ }
+ return gsDrawOld()
+};
+const gsLoginOld=loginUI;loginUI=function(){gsEpoch++;gsOwner='';gsBusy=false;gsResetPreview();gsFiles={teams:null,sessions:null};return gsLoginOld()};
 
 load();setTh(TH);(async()=>{if(CLOUD){if(!CODE)return codeUI();if(await cloudLoad()){await ensureHashes();loginUI();startPoll()}return}await ensureHashes();loginUI();initSync()})();
 </script></body></html>
