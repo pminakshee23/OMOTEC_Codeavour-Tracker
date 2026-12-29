@@ -1844,5 +1844,132 @@ const gsDrawOld=draw;draw=function(){
 };
 const gsLoginOld=loginUI;loginUI=function(){gsEpoch++;gsOwner='';gsBusy=false;gsResetPreview();gsFiles={teams:null,sessions:null};return gsLoginOld()};
 
+
+/* === Schedule CSV exports in Reports & Analytics === */
+function scheduleExportVisible(){return U?calList().filter(z=>psView(z)&&(!TS||+z.trk===+TS)&&(!FB||z.br===FB)):[]}
+function scheduleExportTeam(z){
+ const all=S.teams.filter(t=>!t.arch&&+t.trk===+z.trk&&gsBranchKey(t.br)===gsBranchKey(z.br));
+ const byID=all.find(t=>String(t.id)===String(z.teamId||''));if(byID)return byID;
+ const name=String(z.name||'').trim();if(!name)return null;
+ const exact=all.filter(t=>gsMatchesAlias(t,name));if(exact.length===1)return exact[0];if(exact.length)return null;
+ // Older USGS registers identify a batch, not a team ID. Resolve only when unique in the same track/branch.
+ if(gsNorm(name)==='usgs'){const group=all.filter(t=>gsNorm(t.name).startsWith('usgs'));if(group.length===1)return group[0]}
+ return null;
+}
+function scheduleExportDefaults(rows){
+ const starts=rows.map(z=>z.from).filter(Boolean).sort(),ends=rows.map(z=>z.until||(z.once?z.from:'')).filter(Boolean).sort();
+ const now=new Date(),monthStart=calDate(new Date(now.getFullYear(),now.getMonth(),1,12)),monthEnd=calDate(new Date(now.getFullYear(),now.getMonth()+1,0,12));
+ const from=starts[0]||monthStart,ongoing=rows.some(z=>!z.once&&!z.until),last=ends.at(-1)||from;
+ return {from,until:ongoing?[monthEnd,last,from].sort().at(-1):last}
+}
+function scheduleExportDates(from,until){
+ const start=opsDate(from),end=opsDate(until);if(!start||!end||start>end)throw Error('Choose a valid From and To date.');
+ const dates=[],d=new Date(start+'T12:00:00');while(calDate(d)<=end){if(dates.length>=3660)throw Error('Select a date range of 10 years or less.');dates.push(calDate(d));d.setDate(d.getDate()+1)}return dates
+}
+function scheduleExportHours(start,end){const mins=x=>{const a=String(x||'').split(':').map(Number);return a[0]*60+a[1]};const n=(mins(end)-mins(start))/60;return Number.isFinite(n)&&n>0?Number(n.toFixed(4)):''}
+function scheduleExportRecords(rows,dates){
+ return dates.flatMap(date=>calOccurrences(rows,date).map(z=>{const team=scheduleExportTeam(z);return {...z,matchedTeamId:team?.id||'',teamName:team?.name||z.name||'',status:z.status||'Scheduled',location:z.locationMode||z.br||'',hours:scheduleExportHours(z.start,z.end)}})).sort((a,b)=>a.date.localeCompare(b.date)||String(a.start).localeCompare(String(b.start))||String(a.tr).localeCompare(String(b.tr))||String(a.teamName).localeCompare(String(b.teamName)));
+}
+function scheduleExportData(kind,rows,from,until){
+ if(kind==='register'){
+  return [['Schedule ID','Team ID','Batch / Team','Track','Branch','Trainer','Type','Days','Start','End','From','Until','Location / Mode','Remarks'],...rows.slice().sort((a,b)=>String(a.from).localeCompare(String(b.from))||String(a.start).localeCompare(String(b.start))).map(z=>[z.id,scheduleExportTeam(z)?.id||'',z.name||'','Track '+z.trk,z.br,z.tr,z.once?'One-time':'Recurring',z.once?'One-time':(z.days||[]).map(i=>calDays[i]).join(', '),z.start,z.end,z.from,z.until||'',z.locationMode||z.br||'',z.notes||''])];
+ }
+ const items=scheduleExportRecords(rows,scheduleExportDates(from,until));
+ if(kind==='import'){
+  const active=items.filter(z=>!['Cancelled','Rescheduled'].includes(z.status));
+  return [opsCSVHeader,...active.map((z,i)=>[i+1,z.matchedTeamId||z.teamName,z.date,calDays[(new Date(z.date+'T12:00:00').getDay()+6)%7],z.location,z.start+' - '+z.end,z.hours])];
+ }
+ return [['Sr. No.','Team ID','Team Name','Track','Branch','Trainer','Date','Day','Location / Mode','Timing','No. of Hours','Status','Schedule Type','Schedule ID','Remarks'],...items.map((z,i)=>[i+1,z.matchedTeamId,z.teamName,'Track '+z.trk,z.br,z.tr,z.date,calDays[(new Date(z.date+'T12:00:00').getDay()+6)%7],z.location,z.start+' - '+z.end,z.hours,z.status,z.once?'One-time':'Recurring',z.id,z.remarks||z.notes||''])];
+}
+function scheduleExportDownload(kind){
+ if(!U||!['import','report','register'].includes(kind))return;
+ const trainer=document.getElementById('schExportTrainer')?.value||'',rows=scheduleExportVisible().filter(z=>!trainer||z.tr===trainer),from=document.getElementById('schExportFrom')?.value,until=document.getElementById('schExportUntil')?.value;
+ try{
+  const data=scheduleExportData(kind,rows,from,until);if(data.length===1)return toast('No schedule records match the selected filters.');
+  const filename=kind==='register'?'Schedule_Register.csv':(kind==='import'?'Schedule_Import_Ready_':'Schedule_Session_Report_')+from+'_to_'+until+'.csv';
+  const preview=document.getElementById('schExportPreview');if(preview)preview.value=csv(data);
+  t2DownloadCsv(filename,data);log('Exported schedule '+kind+': '+(data.length-1)+' rows');toast((data.length-1)+' schedule rows exported')
+ }catch(err){toast(err.message||'Could not export schedule')}
+}
+function scheduleExportPanel(){
+ const rows=scheduleExportVisible(),{from,until}=scheduleExportDefaults(rows),trainers=[...new Set(rows.map(z=>z.tr).filter(Boolean))].sort();
+ return `<div class="card"><h3>Training Schedule Export</h3><p>Exports follow the selected track, branch and your access permissions.</p><div class="top"><label>From <input type="date" id="schExportFrom" value="${e(from)}"></label><label>To <input type="date" id="schExportUntil" value="${e(until)}"></label><label>Trainer <select id="schExportTrainer"><option value="">All trainers</option>${trainers.map(n=>opsOption(n,n,'')).join('')}</select></label></div><div class="top"><button class="btn o" onclick="scheduleExportDownload('import')">Export Import-ready Schedule CSV</button><button class="btn" onclick="scheduleExportDownload('report')">Export Session Report CSV</button><button class="btn g" onclick="scheduleExportDownload('register')">Export Schedule Register CSV</button></div><p style="color:var(--mu)">Date range applies to session exports. The register includes all matching recurring and one-time rules. Cancelled and rescheduled original classes are excluded from the import-ready CSV; the report retains their status. Unmatched batch names may require team mapping on import.</p><textarea id="schExportPreview" rows="5" style="width:100%" readonly placeholder="Schedule CSV preview"></textarea></div>`;
+}
+const scheduleExportPreviousReports=rep;rep=function(){return scheduleExportPreviousReports()+scheduleExportPanel()};
+
+
+/* === Codeavour competition registration: one record per existing team === */
+const codeavourRegHeaders=['email','full_name_first_student','age_group','country','team_size','class_1','gender_1','parents_contact_1','full_name_second_student','class_2','gender_2','full_name_third_student','class_3','gender_3','select_your_school','school_name','select_your_training_partner','select_your_community_partner','Track'];
+const codeavourRegAges=['Elementary','Junior','Senior'];
+const codeavourRegGenders=['Female','Male','Other','Prefer not to say'];
+let codeavourRegTeamId='';
+function codeavourRegAdmin(){return opsAdmin()&&S.users.some(u=>u.role==='admin'&&u.st!=='Inactive'&&opsUserKey(u)===opsUserKey(U))}
+function codeavourRegCanEdit(t){return !!(opsActive()&&t&&!t.arch&&psAdmin(t.trk)&&S.users.some(u=>u.st!=='Inactive'&&opsUserKey(u)===opsUserKey(U)&&u.role===U.role&&(u.role==='admin'||+u.trk===+t.trk)))}
+function codeavourRegTeams(){return S.teams.filter(t=>codeavourRegCanEdit(t)&&(!TS||+t.trk===+TS)&&(!FB||t.br===FB)).slice().sort((a,b)=>String(a.br).localeCompare(String(b.br))||+a.trk-+b.trk||String(a.name).localeCompare(String(b.name)))}
+function codeavourRegDefault(t){
+ const roster=(t.students||[]).filter(x=>x.name&&!x.backout),legacy=roster.length?roster:((t.st||[]).filter(x=>x.n&&!x.backout).map(x=>({name:x.n,grade:x.g})));
+ const students=Array.from({length:3},(_,i)=>{const x=legacy[i]||{},matches=x.name?psList().filter(p=>!p.backout&&+p.trk===+t.trk&&gsBranchKey(p.br)===gsBranchKey(t.br)&&opsNorm(p.name)===opsNorm(x.name)):[];return {name:x.name||'',grade:String(x.grade||x.g||(matches.length===1?matches[0].grade:'')||''),gender:''}});
+ return {email:'',age:codeavourRegAges.find(a=>opsNorm(a)===opsNorm(t.cat))||'',country:'India',size:Math.max(1,Math.min(3,legacy.length||1)),parentsContact:'',students};
+}
+function codeavourRegData(t){return t.codeavourRegistration||codeavourRegDefault(t)}
+function codeavourRegValidate(d){
+ if(!d||!Number.isInteger(+d.size)||+d.size<1||+d.size>3)return 'Team size must be 1 to 3.';
+ if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email||''))return 'Enter a valid registration email.';
+ if(!codeavourRegAges.includes(d.age))return 'Select an age group.';
+ if(!String(d.country||'').trim())return 'Enter the country.';
+ if(!/^[+\d\s().-]+$/.test(d.parentsContact||'')||(d.parentsContact||'').replace(/\D/g,'').length<7)return 'Enter a valid parent/guardian contact.';
+ const members=(d.students||[]).slice(0,+d.size);
+ if(members.length!==+d.size||members.some(x=>!String(x.name||'').trim()||!String(x.grade||'').trim()||!codeavourRegGenders.includes(x.gender)))return 'Enter name, class and gender for every participating student.';
+ if(new Set(members.map(x=>opsNorm(x.name))).size!==members.length)return 'Student names must be distinct.';
+ const plain=[d.email,d.country,...members.flatMap(x=>[x.name,x.grade])];if(plain.some(x=>/^[=+@-]/.test(String(x).trim())))return 'Remove leading spreadsheet formula characters from text fields.';
+ return '';
+}
+function codeavourRegSelect(id){
+ if(!codeavourRegTeams().some(t=>String(t.id)===String(id)))return;
+ codeavourRegTeamId=id;draw();
+}
+function codeavourRegSizeChange(){
+ const n=Number(document.getElementById('cdRegSize')?.value)||1;
+ for(let i=0;i<3;i++){const box=document.getElementById('cdRegStudent'+i);if(!box)continue;box.hidden=i>=n;for(const el of box.querySelectorAll('input,select'))el.disabled=i>=n}
+}
+function codeavourRegSave(ev){
+ ev?.preventDefault();const t=codeavourRegTeams().find(x=>String(x.id)===String(codeavourRegTeamId));if(!codeavourRegCanEdit(t))return toast('Not authorized to register this team.');
+ const read=id=>String(document.getElementById(id)?.value||'').trim();
+ const size=+read('cdRegSize');if(!Number.isInteger(size)||size<1||size>3)return toast('Team size must be 1 to 3.');const data={email:read('cdRegEmail'),age:read('cdRegAge'),country:read('cdRegCountry'),size,parentsContact:read('cdRegContact'),students:Array.from({length:size},(_,i)=>({name:read('cdRegName'+i),grade:read('cdRegClass'+i),gender:read('cdRegGender'+i)}))};
+ const err=codeavourRegValidate(data);if(err)return toast(err);
+ if(t.codeavourRegistration&&!confirm('Update this team’s existing competition registration?'))return;
+ t.codeavourRegistration={...data,updatedAt:opsStamp(),updatedBy:U.n};log('Competition registration saved',t.id);draw();toast('Competition registration saved for '+t.name);
+}
+function codeavourRegPanel(){
+ if(!psQuickManager())return '';
+ const teams=codeavourRegTeams();if(!teams.length)return '<div class="card"><h3>Codeavour Team Registration</h3><p>No teams in the selected track and branch. Create or select a team first.</p></div>';
+ let t=teams.find(x=>String(x.id)===String(codeavourRegTeamId))||teams[0];codeavourRegTeamId=t.id;const d=codeavourRegData(t),size=+d.size||1,ready=teams.filter(x=>x.codeavourRegistration&&!codeavourRegValidate(x.codeavourRegistration)).length;
+ const field=(id,label,value,extra='')=>`<label>${e(label)}<input id="${id}" value="${e(value||'')}" ${extra}></label>`;
+ const roster=(t.students||[]).filter(x=>x.name&&!x.backout);const member=(i)=>{const m=d.students?.[i]||{},disabled=i>=size?' disabled':'';return `<fieldset id="cdRegStudent${i}" ${i>=size?'hidden':''} style="border:1px solid var(--bd);border-radius:12px;padding:10px;margin:10px 0"><legend>Student ${i+1}</legend><div class="ops-fields">${field('cdRegName'+i,'Full name',m.name,'required maxlength="160"'+disabled)}${field('cdRegClass'+i,'Class',m.grade,'required maxlength="30"'+disabled)}<label>Gender<select id="cdRegGender${i}" required${disabled}>${opsOption('','Select gender',m.gender||'')}${codeavourRegGenders.map(v=>opsOption(v,v,m.gender)).join('')}</select></label></div></fieldset>`};
+ return `<div class="card ops-panel"><div class="top"><h3>Codeavour Team Registration</h3><span class="sp"></span><b>${ready} / ${teams.length} completed</b></div><p>Choose an existing team. Names and class are suggested from the team's roster or matching pre-skilling registrations. Saving here does not change the training roster.</p><div class="top"><label>Team <select id="cdRegTeam" onchange="codeavourRegSelect(this.value)">${teams.map(x=>opsOption(x.id,x.name+' · '+x.br+' · Track '+x.trk+(x.codeavourRegistration&&!codeavourRegValidate(x.codeavourRegistration)?' · Registered':''),t.id)).join('')}</select></label><span class="pill ${t.codeavourRegistration&&!codeavourRegValidate(t.codeavourRegistration)?'Green':'Gray'}">${t.codeavourRegistration&&!codeavourRegValidate(t.codeavourRegistration)?'Complete':'Pending'}</span></div>${roster.length>3?'<p class="ops-note">The team roster contains more than 3 members. Select the actual competition participants below.</p>':''}<form onsubmit="codeavourRegSave(event)"><div class="ops-fields"><label>Track<input value="Track ${e(t.trk)}" readonly></label>${field('cdRegEmail','Registration email',d.email,'type="email" required maxlength="254"')}<label>Age group<select id="cdRegAge" required>${opsOption('','Select age group',d.age)}${codeavourRegAges.map(a=>opsOption(a,a,d.age)).join('')}</select></label>${field('cdRegCountry','Country',d.country,'required maxlength="100"')}<label>Team size<select id="cdRegSize" onchange="codeavourRegSizeChange()">${[1,2,3].map(n=>opsOption(n,n,size)).join('')}</select></label>${field('cdRegContact','First student parent / guardian contact',d.parentsContact,'type="tel" required maxlength="40"')}</div>${[0,1,2].map(member).join('')}<div class="ops-fields">${['Select your school','School name','Select your training partner','Select your community partner'].map(n=>`<label>${n}<input value="OMOTEC" readonly></label>`).join('')}</div><p class="ops-note">Enter contact details only when authorized. Username and password are not collected.</p><button type="submit" class="btn o">Save Competition Registration</button></form></div>`;
+}
+function codeavourRegRow(t){
+ const d=t.codeavourRegistration,students=Array.from({length:3},(_,i)=>i<+d.size?(d.students[i]||{}):{});
+ return [d.email,students[0].name||'',d.age,d.country,+d.size,students[0].grade||'',students[0].gender||'',d.parentsContact,students[1].name||'',students[1].grade||'',students[1].gender||'',students[2].name||'',students[2].grade||'',students[2].gender||'','OMOTEC','OMOTEC','OMOTEC','OMOTEC','Track '+t.trk]
+}
+function codeavourRegExportData(){
+ if(!codeavourRegAdmin())return null;
+ const teams=S.teams.filter(t=>!t.arch&&(!TS||+t.trk===+TS)&&(!FB||t.br===FB)&&t.codeavourRegistration&&!codeavourRegValidate(t.codeavourRegistration));
+ return [codeavourRegHeaders,...teams.map(codeavourRegRow)]
+}
+function codeavourRegExport(){
+ if(!codeavourRegAdmin())return toast('Super Admin access required.');const data=codeavourRegExportData();
+ if(data.length===1)return toast('No completed competition registrations match these filters.');
+ t2DownloadCsv('Codeavour_Team_Registrations.csv',data);log('Exported competition registrations: '+(data.length-1));toast((data.length-1)+' completed registrations exported')
+}
+function codeavourRegReportPanel(){
+ if(!codeavourRegAdmin())return '';
+ const teams=S.teams.filter(t=>!t.arch&&(!TS||+t.trk===+TS)&&(!FB||t.br===FB)),ready=teams.filter(t=>t.codeavourRegistration&&!codeavourRegValidate(t.codeavourRegistration)),pending=teams.filter(t=>!ready.includes(t));
+ return `<div class="card"><h3>Codeavour Registration Export</h3><p>Super Admin only. Export completed team registrations for the selected track and branch. Username and password are not included.</p><div class="top"><b>${ready.length} completed · ${pending.length} pending</b><button class="btn o" ${ready.length?'':'disabled'} onclick="codeavourRegExport()">Export Registration CSV</button></div>${pending.length?`<details><summary>Pending teams (${pending.length})</summary><div class="tw"><table><thead><tr><th>Team</th><th>Track</th><th>Branch</th><th>Status</th></tr></thead><tbody>${pending.map(t=>`<tr><td>${e(t.name)}</td><td>Track ${e(t.trk)}</td><td>${e(t.br)}</td><td>Registration pending</td></tr>`).join('')}</tbody></table></div></details>`:''}</div>`
+}
+const codeavourRegOldRegister=psQuickRegisterPanel;psQuickRegisterPanel=function(){return codeavourRegOldRegister()+codeavourRegPanel()};
+const codeavourRegOldReports=rep;rep=function(){return codeavourRegOldReports()+codeavourRegReportPanel()};
+const codeavourRegOldLogin=loginUI;loginUI=function(){codeavourRegTeamId='';return codeavourRegOldLogin()};
+
 load();setTh(TH);(async()=>{if(CLOUD){if(!CODE)return codeUI();if(await cloudLoad()){await ensureHashes();loginUI();startPoll()}return}await ensureHashes();loginUI();initSync()})();
 </script></body></html>
