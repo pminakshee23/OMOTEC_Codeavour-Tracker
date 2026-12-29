@@ -122,7 +122,7 @@ function csv(r){return"\ufeff"+r.map(a=>a.map(c=>{c=c==null?"":String(c);return/
 function loginUI(){$("#root").innerHTML=`<div id="login"><div class="card"><img src="${LOGO}" style="width:100%;border-radius:12px;margin-bottom:8px"><div style="font-size:34px">🤖⚽💡</div><h2 style="color:var(--o);margin:0">OMOTEC Codeavour Tracker</h2><p style="color:var(--mu)">Codeavour 8.0 – Competition Management System<br>by OMOTEC</p><p><select id="lu" style="width:100%">${S.users.filter(u=>u.st!="Inactive").map(u=>`<option value="${e(u.n)}">${e(u.n)} (${rl(u)})</option>`).join("")}</select></p><p><input id="lp" type="password" placeholder="Password" style="width:100%"><label style="font-size:12px"><input type="checkbox" onchange="$('#lp').type=this.checked?'text':'password'"> Show password</label></p><button class="btn o" style="width:100%" onclick="doLogin()">Login</button></div></div>`}
 
 const NAV=[["dash","🏠 Dashboard"],["teams","🤖 Team Management"],["sess","📚 Session Tracking"],["weekly","📝 Weekly Updates"],["inv","📦 Inventory Management"],["flags","🚩 Red Flags"],["idea","💡 Idea Bank",[0,1]],["t2","🏆 Track 2 Scores",[0,2]],["appr","✅ Ideation & Approval",[0,1,2]],["match","⚽ Match Management",[0,3]],["rep","📊 Reports & Analytics"],["adm","⚙️ Admin & Data","admin"]];
-function shell(){$("#root").innerHTML=`<div id="app"><nav><img src="${LOGO}" style="width:100%;border-radius:10px;margin-bottom:8px"><h2>OMOTEC Codeavour Tracker</h2><small>Codeavour 8.0</small>${compactNavHTML()}<div class="mascot"><div style="font-size:30px">🤖⚽</div>Build • Code • Play • Win!</div></nav><main><div class="hero"><div><b>OMOTEC Codeavour Tracker</b><br>Innovation • Line Follower • Robo Soccer</div><span class="mc">🤖⚽💡🏆</span></div><div class="tabs">${[[0,"🌈 All Tracks"],[1,"💡 Track 1 · Innovation"],[2,"🏁 Track 2 · Clean Energy AI-Robo"],[3,"⚽ Track 3 · Robo Soccer"]].filter(x=>U.role!="lead"||x[0]==U.trk).map(x=>`<button class="tab ${TS==x[0]?"on":""}" onclick="setTS(${x[0]})">${x[1]}</button>`).join("")}</div><div class="top"><b>Filters:</b><input placeholder="Search teams" value="${e(Q)}" oninput="Q=this.value;draw()"><select onchange="FB=this.value;draw()"><option value="">All branches</option>${S.br.map(b=>`<option ${FB==b?"selected":""}>${b}</option>`).join("")}</select><span class="sp"></span><select onchange="setTh(this.value)">${[["pastel","🎨 Pastel"],["omotec","🟠 OMOTEC"],["pitch","⚽ Pitch"],["neon","🤖 Neon Robot"],["sunset","🌅 Sunset"]].map(x=>`<option value="${x[0]}" ${TH==x[0]?"selected":""}>${x[1]}</option>`).join("")}</select><button class="btn g" onclick="V='pw';shell()">Change password</button><span>${e(U.n)} (${rl(U)})</span><button class="btn g" onclick="U=null;loginUI()">Logout</button></div><div id="m"></div></main></div>`;draw()}
+function shell(){$("#root").innerHTML=`<div id="app"><nav><img src="${LOGO}" style="width:100%;border-radius:10px;margin-bottom:8px"><h2>OMOTEC Codeavour Tracker</h2><small>Codeavour 8.0 · Registration & Export update</small>${compactNavHTML()}<div class="mascot"><div style="font-size:30px">🤖⚽</div>Build • Code • Play • Win!</div></nav><main><div class="hero"><div><b>OMOTEC Codeavour Tracker</b><br>Innovation • Line Follower • Robo Soccer</div><span class="mc">🤖⚽💡🏆</span></div><div class="tabs">${[[0,"🌈 All Tracks"],[1,"💡 Track 1 · Innovation"],[2,"🏁 Track 2 · Clean Energy AI-Robo"],[3,"⚽ Track 3 · Robo Soccer"]].filter(x=>U.role!="lead"||x[0]==U.trk).map(x=>`<button class="tab ${TS==x[0]?"on":""}" onclick="setTS(${x[0]})">${x[1]}</button>`).join("")}</div><div class="top"><b>Filters:</b><input placeholder="Search teams" value="${e(Q)}" oninput="Q=this.value;draw()"><select onchange="FB=this.value;draw()"><option value="">All branches</option>${S.br.map(b=>`<option ${FB==b?"selected":""}>${b}</option>`).join("")}</select><span class="sp"></span><select onchange="setTh(this.value)">${[["pastel","🎨 Pastel"],["omotec","🟠 OMOTEC"],["pitch","⚽ Pitch"],["neon","🤖 Neon Robot"],["sunset","🌅 Sunset"]].map(x=>`<option value="${x[0]}" ${TH==x[0]?"selected":""}>${x[1]}</option>`).join("")}</select><button class="btn g" onclick="V='pw';shell()">Change password</button><span>${e(U.n)} (${rl(U)})</span><button class="btn g" onclick="U=null;loginUI()">Logout</button></div><div id="m"></div></main></div>`;draw()}
 function draw(){if(U&&U.mc)V="pw";$("#m").innerHTML=({dash,teams,sess,weekly,inv,flags,idea,t2,appr,match,rep,adm,pw})[V]()}
 const fT=()=>vt().filter(t=>(!Q||(t.name+t.id+t.tr).toLowerCase().includes(Q.toLowerCase()))&&(!FB||t.br==FB));
 function dash0(){const T=fT(),F=AF().filter(f=>T.some(t=>t.id==f.team)),ids=T.map(t=>t.id),I=S.inv.filter(i=>!i.team?(!TS||i.trk==TS):ids.includes(i.team));
@@ -1967,9 +1967,261 @@ function codeavourRegReportPanel(){
  const teams=S.teams.filter(t=>!t.arch&&(!TS||+t.trk===+TS)&&(!FB||t.br===FB)),ready=teams.filter(t=>t.codeavourRegistration&&!codeavourRegValidate(t.codeavourRegistration)),pending=teams.filter(t=>!ready.includes(t));
  return `<div class="card"><h3>Codeavour Registration Export</h3><p>Super Admin only. Export completed team registrations for the selected track and branch. Username and password are not included.</p><div class="top"><b>${ready.length} completed · ${pending.length} pending</b><button class="btn o" ${ready.length?'':'disabled'} onclick="codeavourRegExport()">Export Registration CSV</button></div>${pending.length?`<details><summary>Pending teams (${pending.length})</summary><div class="tw"><table><thead><tr><th>Team</th><th>Track</th><th>Branch</th><th>Status</th></tr></thead><tbody>${pending.map(t=>`<tr><td>${e(t.name)}</td><td>Track ${e(t.trk)}</td><td>${e(t.br)}</td><td>Registration pending</td></tr>`).join('')}</tbody></table></div></details>`:''}</div>`
 }
-const codeavourRegOldRegister=psQuickRegisterPanel;psQuickRegisterPanel=function(){return codeavourRegOldRegister()+codeavourRegPanel()};
-const codeavourRegOldReports=rep;rep=function(){return codeavourRegOldReports()+codeavourRegReportPanel()};
+const codeavourRegOldRegister=psQuickRegisterPanel;psQuickRegisterPanel=function(){return codeavourRegPanel()+codeavourRegOldRegister()};
+const codeavourRegOldReports=rep;rep=function(){return codeavourRegReportPanel()+codeavourRegOldReports()};
 const codeavourRegOldLogin=loginUI;loginUI=function(){codeavourRegTeamId='';return codeavourRegOldLogin()};
+
+
+/* === Direct registration navigation and export visibility === */
+NAV.push(['competitionregistration','Competition Registration'],['registrationexport','Registration Export','admin']);
+compactGroups.splice(compactGroups.findIndex(g=>g.id==='students')+1,0,{id:'registration',label:'📝 Competition Registration',views:['competitionregistration']});
+compactGroups.find(g=>g.id==='reports').views.splice(1,0,'registrationexport');
+compactLabels.competitionregistration='Competition Registration';
+compactLabels.registrationexport='Registration Export';
+const regNavAvailableBefore=compactAvailable;
+compactAvailable=function(view){
+ if(view==='competitionregistration')return regNavAvailableBefore(view)&&psQuickManager();
+ if(view==='registrationexport')return regNavAvailableBefore(view)&&codeavourRegAdmin();
+ return regNavAvailableBefore(view);
+};
+function codeavourRegOverview(){
+ const teams=codeavourRegTeams(),ready=teams.filter(t=>t.codeavourRegistration&&!codeavourRegValidate(t.codeavourRegistration));
+ return `<div class="card"><div class="top"><div><h2>Competition Registration</h2><p>Complete the registration for each existing competition team.</p></div><span class="sp"></span>${codeavourRegAdmin()?'<button class="btn o" onclick="compactOpenView(\'registrationexport\')">Registration Export</button>':''}</div><div class="quick-summary">${[['Teams',teams.length],['Completed',ready.length],['Pending',teams.length-ready.length]].map(([n,v])=>`<div class="quick-stat"><b>${v}</b><span>${n}</span></div>`).join('')}</div><div class="tw"><table><thead><tr><th>Team</th><th>Track</th><th>Branch</th><th>Registration</th><th>Action</th></tr></thead><tbody>${teams.map(t=>{const complete=ready.includes(t);return `<tr><td>${e(t.name)} <small>${e(t.id)}</small></td><td>Track ${e(t.trk)}</td><td>${e(t.br)}</td><td><span class="pill ${complete?'Green':'Gray'}">${complete?'Complete':'Pending'}</span></td><td><button type="button" class="btn ${String(codeavourRegTeamId)===String(t.id)?'o':'g'}" data-reg-team="${e(t.id)}" onclick="codeavourRegSelect(this.dataset.regTeam);document.getElementById('directCodeavourRegForm')?.scrollIntoView({block:'start'})">${complete?'Edit registration':'Register team'}</button></td></tr>`}).join('')||'<tr><td colspan="5">No teams match the selected filters.</td></tr>'}</tbody></table></div></div>`;
+}
+const codeavourRegStudentsPagePrevious=psPage;
+psPage=function(){const content=codeavourRegStudentsPagePrevious();return psQuickManager()?'<div class="card top"><b>Codeavour competition registration</b><span class="sp"></span><button class="btn o" onclick="compactOpenView(\'competitionregistration\')">Open Competition Registration</button></div>'+content:content};
+const codeavourRegVisibleDrawPrevious=draw;
+draw=function(){
+ if((V==='competitionregistration'||V==='registrationexport')&&U&&!U.mc){
+  if(!compactAvailable(V)){V='dash';return shell()}
+  const group=compactGroupFor(V);if(group)compactLastView[group.id]=V;
+  const content=document.getElementById('m');
+  if(content)content.innerHTML=compactWorkspaceTabs()+(V==='competitionregistration'?codeavourRegOverview()+'<section id="directCodeavourRegForm">'+codeavourRegPanel()+'</section>':codeavourRegReportPanel()+'<div class="card"><button class="btn g" onclick="compactOpenView(\'competitionregistration\')">Open Competition Registration</button></div>');
+  return;
+ }
+ return codeavourRegVisibleDrawPrevious();
+};
+
+/* === Complete student profiles and visible, separate CSV exports === */
+const studentGradeOptions=Array.from({length:12},(_,i)=>String(i+1));
+let studentProfileId='';
+const studentProfileText=x=>String(x??'').trim();
+function profileManager(k){
+ return opsActive()&&['admin','lead'].includes(U.role)&&psAdmin(k)&&S.users.some(a=>a.st!=='Inactive'&&opsUserKey(a)===opsUserKey(U)&&a.role===U.role&&(a.role==='admin'||+a.trk===+k));
+}
+function profileGrade(x){
+ const s=studentProfileText(x),m=s.match(/^(?:(?:class|grade|std)\s*)?(\d{1,2})(?:st|nd|rd|th)?$/i);
+ return m&&+m[1]>=1&&+m[1]<=12?String(+m[1]):s;
+}
+function profileEmail(p){return studentProfileText(p.registrationEmail||p.email)}
+function profileParent(p){return studentProfileText(p.parentContact||p.parentsContact||p.parents_contact_1)}
+function profileCountry(p){return studentProfileText(p.country)||'India'}
+function profileDetailMissing(p){
+ return [['Name',p.name],['Grade',profileGrade(p.grade)],['Gender',p.gender],['Age group',p.cat],['School',p.school],['Parent contact',profileParent(p)],['Email',profileEmail(p)],['Country',profileCountry(p)]].filter(x=>!studentProfileText(x[1])).map(x=>x[0]);
+}
+function profileTeam(p){return S.teams.find(t=>!t.arch&&String(t.id)===String(p.competitionTeamId||'')&&+t.trk===+p.trk&&gsBranchKey(t.br)===gsBranchKey(p.br))}
+function profileTeamOptions(k,br,id){return [opsOption('','Not assigned',id),...S.teams.filter(t=>!t.arch&&+t.trk===+k&&gsBranchKey(t.br)===gsBranchKey(br)&&codeavourRegCanEdit(t)).map(t=>opsOption(t.id,t.name+' ('+t.id+')',id))].join('')}
+function profileUpdateTeamOptions(){
+ const track=+document.getElementById('profileTrack')?.value,br=document.getElementById('profileBranch')?.value||'',sel=document.getElementById('profileTeam');
+ if(!sel)return;const old=sel.value;sel.innerHTML=profileTeamOptions(track,br,old);
+}
+function profileOpen(id){
+ const p=psGet(id);if(!p||!profileManager(p.trk))return toast('Not authorized');
+ if(psQuickDraft.has(id))return toast('Save attendance changes first');
+ studentProfileId=id;psQuickMode='register';draw();document.getElementById('studentMasterForm')?.scrollIntoView({block:'start'});
+}
+function profileClear(){studentProfileId='';draw()}
+function profileSave(ev){
+ ev?.preventDefault();
+ const read=id=>studentProfileText(document.getElementById(id)?.value);
+ const old=studentProfileId?psGet(studentProfileId):null;
+ if(studentProfileId&&!old)return toast('Student record no longer exists');
+ const trk=+read('profileTrack'),name=read('profileName'),br=read('profileBranch'),tr=read('profileTrainer'),cat=read('profileCategory'),grade=read('profileGrade'),gender=read('profileGender'),school=read('profileSchool'),parentContact=read('profileParent'),registrationEmail=read('profileEmail'),country=read('profileCountry')||'India',teamId=read('profileTeam');
+ if(!profileManager(trk)||(old&&!profileManager(old.trk)))return toast('Not authorized');
+ if(old&&psQuickDraft.has(old.id))return toast('Save attendance changes first');
+ if(!name||!S.br.includes(br)||!gsTrainer(tr)||!codeavourRegAges.includes(cat))return toast('Enter a name, valid category, branch and active trainer');
+ if(gender&&!codeavourRegGenders.includes(gender))return toast('Select a valid gender');
+ if(registrationEmail&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(registrationEmail))return toast('Enter a valid email');
+ if(parentContact&&(!/^[+\d\s().-]+$/.test(parentContact)||parentContact.replace(/\D/g,'').length<7))return toast('Enter a valid parent / guardian contact');
+ if(psList().some(p=>p.id!==old?.id&&+p.trk===trk&&gsBranchKey(p.br)===gsBranchKey(br)&&opsNorm(p.name)===opsNorm(name)))return toast('Possible duplicate student in this track and branch');
+ if(teamId){
+  const t=S.teams.find(x=>String(x.id)===teamId&&!x.arch&&+x.trk===trk&&gsBranchKey(x.br)===gsBranchKey(br)&&codeavourRegCanEdit(x));
+  if(!t)return toast('Choose a team in the selected track and branch');
+  if(old?.backout)return toast('Restore the student before assigning a competition team');
+  if(psList().filter(p=>!p.backout&&p.id!==old?.id&&String(p.competitionTeamId||'')===teamId).length>=3)return toast('A competition team may have up to 3 assigned students');
+ }
+ const patch={name,trk,br,tr,cat,grade,gender,school,parentContact,registrationEmail,country,competitionTeamId:teamId};
+ if(old){Object.assign(old,patch,{profileUpdatedAt:opsStamp(),profileUpdatedBy:U.n});log('Student profile updated: '+name)}
+ else{psList().push({id:opsID('PS'),...patch,date:today(),sessions:Array.from({length:5},()=>({status:'Not Started',date:'',remarks:''})),approved:false,profileUpdatedAt:opsStamp(),profileUpdatedBy:U.n});log('Registered student: '+name)}
+ studentProfileId='';draw();toast('Student details saved')
+}
+function profileDashboard(){
+ const scope=psList().filter(p=>profileManager(p.trk)&&(!TS||+p.trk===+TS)&&(!FB||p.br===FB)&&(!Q||[p.name,p.tr,p.br,p.school].join(' ').toLowerCase().includes(Q.toLowerCase())));
+ const p=studentProfileId?psGet(studentProfileId):null,edit=p&&profileManager(p.trk)?p:null,k=edit?.trk||([1,2,3].find(x=>+TS===x&&profileManager(x))||[1,2,3].find(profileManager)),br=edit?.br||(S.br.includes(FB)?FB:S.br[0]),grade=profileGrade(edit?.grade);
+ const opt=(a,v)=>a.map(x=>opsOption(x,x,v)).join('');
+ const field=(id,label,value,extra='')=>`<label>${e(label)}<input id="${id}" value="${e(value||'')}" ${extra}></label>`;
+ const trainerNames=gsTrainers().map(a=>a.n),selectedTrainer=edit?.tr||'';
+ const active=scope.filter(p=>!p.backout),ready=active.filter(p=>!profileDetailMissing(p).length).length;
+ return `<div class="card"><div class="top"><div><h3>Student Registration & Details</h3><p>Enter personal and competition details once. Team assignment is optional and does not change the LMS roster or attendance.</p></div><span class="sp"></span>${codeavourRegAdmin()?'<button class="btn o" onclick="registrationDataDownload(\'students\')">Export Student Data CSV</button>':''}</div><div class="quick-summary">${[['Students',scope.length],['Complete details',ready],['Missing details',active.length-ready],['Backed out',scope.length-active.length]].map(([label,n])=>`<div class="quick-stat"><b>${n}</b><span>${label}</span></div>`).join('')}</div></div>
+ <div class="card ops-panel" id="studentMasterForm"><div class="top"><h3>${edit?'Edit student – '+e(edit.name):'Register student'}</h3><span class="sp"></span>${edit?'<button class="btn g" onclick="profileClear()">Cancel edit</button>':''}</div><form onsubmit="profileSave(event)"><div class="ops-fields">
+ ${field('profileName','Student full name',edit?.name,'required maxlength="160"')}
+ <label>Grade / Class<select id="profileGrade">${opsOption('','Select grade',grade)}${studentGradeOptions.map(n=>opsOption(n,'Grade '+n,grade)).join('')}${grade&&!studentGradeOptions.includes(grade)?opsOption(grade,grade,grade):''}</select></label>
+ <label>Gender<select id="profileGender">${opsOption('','Select gender',edit?.gender||'')}${opt(codeavourRegGenders,edit?.gender)}</select></label>
+ <label>Age group<select id="profileCategory" required>${opsOption('','Select age group',edit?.cat||'')}${opt(codeavourRegAges,edit?.cat)}</select></label>
+ ${field('profileSchool','School name',edit?.school,'maxlength="180"')}
+ ${field('profileParent','Parent / guardian contact',profileParent(edit||{}),'type="tel" maxlength="40"')}
+ ${field('profileEmail','Registration email',profileEmail(edit||{}),'type="email" maxlength="254"')}
+ ${field('profileCountry','Country',profileCountry(edit||{}),'maxlength="100"')}
+ <label>Track<select id="profileTrack" onchange="profileUpdateTeamOptions()">${[1,2,3].filter(profileManager).map(n=>opsOption(n,'Track '+n,k)).join('')}</select></label>
+ <label>Branch<select id="profileBranch" onchange="profileUpdateTeamOptions()">${opt(S.br,br)}</select></label>
+ <label>Trainer<select id="profileTrainer" required>${opsOption('','Choose trainer',selectedTrainer)}${opt(trainerNames,selectedTrainer)}${selectedTrainer&&!trainerNames.includes(selectedTrainer)?opsOption(selectedTrainer,selectedTrainer+' (inactive / unavailable)',selectedTrainer):''}</select></label>
+ <label>Competition team<select id="profileTeam">${profileTeamOptions(k,br,edit?.competitionTeamId)}</select></label>
+ </div><p class="ops-note">Contact details may be left blank until available. Only authorized Super Admins and Track Leads can edit profiles. Username and password are not collected.</p><button class="btn o" type="submit">${edit?'Save Student Details':'Register Student'}</button></form></div>
+ <div class="card"><h3>Student master list</h3><div class="tw"><table><thead><tr><th>Student</th><th>Grade</th><th>Gender</th><th>School</th><th>Track / Branch</th><th>Trainer</th><th>Competition team</th><th>Details status</th><th>Action</th></tr></thead><tbody>${scope.map(p=>{const missing=profileDetailMissing(p);return `<tr><td>${e(p.name)}${p.backout?' <small>Backed out</small>':''}</td><td>${e(profileGrade(p.grade)||'—')}</td><td>${e(p.gender||'—')}</td><td>${e(p.school||'—')}</td><td>Track ${e(p.trk)} · ${e(p.br)}</td><td>${e(p.tr)}</td><td>${e(profileTeam(p)?.name||'Not assigned')}</td><td><span class="pill ${missing.length?'Yellow':'Green'}">${missing.length?'Incomplete':'Complete'}</span>${missing.length?`<small style="display:block">${e(missing.join(', '))}</small>`:''}</td><td><button class="btn g" data-profile="${e(p.id)}" onclick="profileOpen(this.dataset.profile)">Edit details</button></td></tr>`}).join('')||'<tr><td colspan="9">No students match the selected filters.</td></tr>'}</tbody></table></div></div>`;
+}
+psQuickRegisterPanel=function(){return psQuickManager()?profileDashboard()+psCSVPanel():''};
+const studentProfileActionsBefore=psQuickActions;psQuickActions=function(p){
+ const html=studentProfileActionsBefore(p);return profileManager(p.trk)?html.replace('<option value="">Manage</option>','<option value="">Manage</option><option value="profile">Edit student details</option>'):html
+};
+const studentProfileActionBefore=psQuickRowAction;psQuickRowAction=function(el){if(el.value==='profile'){el.value='';return profileOpen(el.dataset.student)}return studentProfileActionBefore(el)};
+const studentProfileLoginBefore=loginUI;loginUI=function(){studentProfileId='';return studentProfileLoginBefore()};
+
+/* Student master records supply a draft only; saved competition registrations remain snapshots. */
+function profileCompetitionMembers(t){
+ const assigned=psList().filter(p=>!p.backout&&String(p.competitionTeamId||'')===String(t.id)&&+p.trk===+t.trk&&gsBranchKey(p.br)===gsBranchKey(t.br));
+ const roster=(t.students||[]).filter(x=>x.name&&!x.backout),legacy=roster.length?roster:(t.st||[]).filter(x=>x.n&&!x.backout).map(x=>({name:x.n,grade:x.g}));
+ const entries=[];
+ for(const p of assigned)entries.push({name:p.name,grade:profileGrade(p.grade),gender:p.gender||'',profile:p});
+ for(const x of legacy){
+  if(entries.some(m=>opsNorm(m.name)===opsNorm(x.name)))continue;
+  const matches=psList().filter(p=>!p.backout&&+p.trk===+t.trk&&gsBranchKey(p.br)===gsBranchKey(t.br)&&opsNorm(p.name)===opsNorm(x.name)&&(!p.competitionTeamId||String(p.competitionTeamId)===String(t.id)));
+  // Do not offer a known withdrawn student unless the active roster is unambiguously different.
+  if(!matches.length&&psList().some(p=>p.backout&&+p.trk===+t.trk&&gsBranchKey(p.br)===gsBranchKey(t.br)&&opsNorm(p.name)===opsNorm(x.name)))continue;
+  const p=matches.length===1?matches[0]:null;
+  entries.push({name:p?.name||x.name,grade:profileGrade(p?.grade||x.grade||x.g),gender:p?.gender||x.gender||'',profile:p})
+ }
+ return entries;
+}
+codeavourRegDefault=function(t){
+ const members=profileCompetitionMembers(t),first=members[0]?.profile;
+ return {email:first?profileEmail(first):'',age:codeavourRegAges.find(a=>opsNorm(a)===opsNorm(t.cat||first?.cat))||'',country:first?profileCountry(first):'India',size:Math.max(1,Math.min(3,members.length||1)),parentsContact:first?profileParent(first):'',students:Array.from({length:3},(_,i)=>({name:members[i]?.name||'',grade:members[i]?.grade||'',gender:members[i]?.gender||''}))};
+};
+function profileFillCompetition(){
+ const t=codeavourRegTeams().find(x=>String(x.id)===String(codeavourRegTeamId));if(!t||!codeavourRegCanEdit(t))return toast('Not authorized');
+ if(!profileCompetitionMembers(t).length)return toast('No linked students or roster names. Add them in Student Management or Team Management.');
+ if(!confirm('Fill the current form from the team and student master details? This replaces the form draft only; saved registration stays unchanged until you save.'))return;
+ const d=codeavourRegDefault(t),set=(id,val)=>{const el=document.getElementById(id);if(el)el.value=val||''};
+ set('cdRegEmail',d.email);set('cdRegAge',d.age);set('cdRegCountry',d.country);set('cdRegSize',d.size);set('cdRegContact',d.parentsContact);for(let i=0;i<3;i++){set('cdRegName'+i,d.students[i].name);set('cdRegClass'+i,d.students[i].grade);set('cdRegGender'+i,d.students[i].gender)}codeavourRegSizeChange();toast('Form filled from student details. Review and save.')
+}
+const profileRegPanelBefore=codeavourRegPanel;codeavourRegPanel=function(){
+ const html=profileRegPanelBefore();if(!html.includes('id="cdRegTeam"'))return html;
+ return html.replace("Names and class are suggested from the team's roster or matching pre-skilling registrations. Saving here does not change the training roster.","Student names, grades, gender, registration email and first parent contact are suggested from linked or matching student profiles. Saved registrations remain unchanged until you confirm an update.").replace('<form onsubmit="codeavourRegSave(event)">','<form onsubmit="codeavourRegSave(event)"><div class="top"><button type="button" class="btn g" onclick="profileFillCompetition()">Fill from Student Management</button></div>');
+};
+
+/* Export center: original schedule and registration functions remain compatible. */
+function sessionExportAuthorized(){return opsActive()&&['admin','lead','trainer'].includes(U.role)&&S.users.some(a=>a.st!=='Inactive'&&opsUserKey(a)===opsUserKey(U)&&a.role===U.role)}
+function exportSafeRows(data){return data.map((r,i)=>i===0?r:r.map(v=>typeof v==='string'&&/^\s*[=+@-]/.test(v)&&!/^\+\d[\d\s().-]*$/.test(v)?"'"+v:v))}
+function makeExport(name,data,label){
+ if(!data||data.length<=1)return toast('No records match the current filters');
+ t2DownloadCsv(name,exportSafeRows(data));log('Exported '+label+': '+(data.length-1)+' rows');toast((data.length-1)+' rows exported')
+}
+function sessionAttendanceData(kind){
+ if(!sessionExportAuthorized())return null;
+ if(kind==='team'){
+  const teams=vt().filter(t=>!t.arch&&(!FB||t.br===FB));
+  return [['Team ID','Team Name','Track','Branch','Trainer','Category','Session','Status','Completion Date','Remarks','Evidence Link'],...teams.flatMap(t=>(t.s||[]).map((s,i)=>{const d=t.sd?.[i+1]||{};return [t.id,t.name,'Track '+t.trk,t.br,t.tr,t.cat,i+1,SS[s]||'Not Started',d.d||'',d.r||'',d.e||'']}))];
+ }
+ if(kind==='preskill'){
+  const students=psList().filter(p=>psView(p)&&(!TS||+p.trk===+TS)&&(!FB||p.br===FB));
+  return [['Student ID','Student Name','Track','Branch','Trainer','Grade','Category','Student Status','Session','Status','Completion Date','Remarks'],...students.flatMap(p=>Array.from({length:5},(_,i)=>{const s=psQuickSession(p,i);return [p.id,p.name,'Track '+p.trk,p.br,p.tr,profileGrade(p.grade),p.cat,p.backout?'Backed Out':'Active',i+1,s.status,s.date||'',s.remarks||'']}))];
+ }
+ return null
+}
+function sessionAttendanceDownload(kind){
+ if(!sessionExportAuthorized())return toast('Not authorized');
+ if(teamTapPending()||psQuickPending())return toast('Save unsaved attendance before exporting');
+ if(!['team','preskill'].includes(kind))return;
+ makeExport(kind==='team'?'Team_Session_Attendance.csv':'Student_PreSkilling_Sessions.csv',sessionAttendanceData(kind),kind==='team'?'team attendance':'student pre-skilling sessions')
+}
+function sessionMasterData(rows,from,until){
+ const items=scheduleExportRecords(rows,scheduleExportDates(from,until)).filter(z=>!['Cancelled','Rescheduled'].includes(z.status));
+ const buckets=new Map();
+ for(const z of items){const k=z.date+'|'+opsNorm(z.tr);if(!buckets.has(k))buckets.set(k,[]);buckets.get(k).push(z)}
+ return [gsSessionsHeader,...items.map(z=>{
+  const overlap=buckets.get(z.date+'|'+opsNorm(z.tr)).some(x=>x!==z&&x.start<z.end&&z.start<x.end);
+  const t=scheduleExportTeam(z);
+  return [z.date,calDays[(new Date(z.date+'T12:00:00').getDay()+6)%7],z.start,z.end,z.start+' – '+z.end,z.tr,z.br,'Track '+z.trk,z.matchedTeamId||z.teamName,z.location,z.hours,overlap?'Overlap':'',t?.cat||z.cat||''];
+ })]
+}
+function sessionMasterDownload(){
+ if(!sessionExportAuthorized())return toast('Not authorized');
+ try{
+  const trainer=document.getElementById('schExportTrainer')?.value||'',from=document.getElementById('schExportFrom')?.value,until=document.getElementById('schExportUntil')?.value;
+  const data=sessionMasterData(scheduleExportVisible().filter(z=>!trainer||z.tr===trainer),from,until);
+  makeExport('Session_Data_'+from+'_to_'+until+'.csv',data,'master Session Data')
+ }catch(err){toast(err.message||'Could not export Session Data')}
+}
+function registrationDataRows(kind){
+ if(!codeavourRegAdmin())return null;
+ if(kind==='students'){
+  const students=psList().filter(p=>(!TS||+p.trk===+TS)&&(!FB||p.br===FB));
+  return [['Student ID','Student Name','Grade / Class','Gender','Age Group','School Name','Parent Contact','Registration Email','Country','Track','Branch','Trainer','Team ID','Team Name','Student Status','Details Status','Missing Fields'],...students.map(p=>{const t=profileTeam(p),missing=profileDetailMissing(p);return [p.id,p.name,profileGrade(p.grade),p.gender||'',p.cat,p.school||'',profileParent(p),profileEmail(p),profileCountry(p),'Track '+p.trk,p.br,p.tr,t?.id||'',t?.name||'',p.backout?'Backed Out':'Active',missing.length?'Incomplete':'Complete',missing.join('; ')]})]
+ }
+ if(kind==='status'){
+  const teams=S.teams.filter(t=>!t.arch&&(!TS||+t.trk===+TS)&&(!FB||t.br===FB));
+  return [['Team ID','Team Name','Track','Branch','Category','Trainer','Lead','Registration Status','Number of Students','Pending Reason','Last Updated','Updated By'],...teams.map(t=>{const d=t.codeavourRegistration,err=d?codeavourRegValidate(d):'Not registered';return [t.id,t.name,'Track '+t.trk,t.br,t.cat,t.tr,t.pl,err?'Pending':'Completed',d?.size||profileCompetitionMembers(t).length,err,d?.updatedAt||'',d?.updatedBy||'']})]
+ }
+ return null
+}
+function registrationDataDownload(kind){
+ if(!codeavourRegAdmin())return toast('Super Admin access required.');
+ if(!['students','status'].includes(kind))return;
+ makeExport(kind==='students'?'Student_Registration_Data.csv':'Competition_Registration_Status.csv',registrationDataRows(kind),kind==='students'?'student master records':'registration status')
+}
+function sessionExportPage(){
+ if(!sessionExportAuthorized())return '<div class="card">Not authorized.</div>';
+ return `<h2>Session Export</h2><div class="card"><h3>Session Attendance</h3><p>Downloads include saved completion status, date and remarks. Track and branch filters apply.</p><div class="top"><button class="btn o" onclick="sessionAttendanceDownload('team')">Export Team Session Data CSV</button><button class="btn g" onclick="sessionAttendanceDownload('preskill')">Export Student Pre-Skilling CSV</button></div></div><div class="card"><h3>Calendar and schedule data</h3><p>Choose the date range and trainer below. Download the master Session Data format for Google Sheets or later import, or the detailed report with cancelled and rescheduled classes.</p></div>${scheduleExportPanel().replace('<div class="top"><button class="btn o" onclick="scheduleExportDownload(\'import\')">','<div class="top"><button class="btn o" onclick="sessionMasterDownload()">Export Session Data CSV</button><button class="btn g" onclick="scheduleExportDownload(\'import\')">')}</div>`.replace(/<\/div>$/,'');
+}
+const regExportPanelBefore=codeavourRegReportPanel;codeavourRegReportPanel=function(){
+ if(!codeavourRegAdmin())return '';
+ return '<h2>Registration Export</h2>'+regExportPanelBefore()+'<div class="card"><h3>All registration records</h3><p>Export the student master details and registration status for all teams matching the selected track and branch. Username and password are excluded.</p><div class="top"><button class="btn o" onclick="registrationDataDownload(\'students\')">Export Student Registration Data CSV</button><button class="btn g" onclick="registrationDataDownload(\'status\')">Export Completed / Pending Status CSV</button></div></div>'
+};
+NAV.push(['sessionexport','Session Export']);
+compactGroups.find(g=>g.id==='reports').views.splice(1,0,'sessionexport');compactLabels.sessionexport='Session Export';
+const exportNavBefore=compactAvailable;compactAvailable=function(view){return view==='sessionexport'?exportNavBefore(view)&&sessionExportAuthorized():exportNavBefore(view)};
+function sessionExportShortcut(){return sessionExportAuthorized()?'<div class="card top"><b>Session Data</b><span class="sp"></span><button class="btn o" onclick="compactOpenView(\'sessionexport\')">Session Export</button></div>':''}
+const sessionPageBefore=sess;sess=function(){return sessionExportShortcut()+sessionPageBefore()};
+const sessionCalendarBefore=calPage;calPage=function(){return sessionExportShortcut()+sessionCalendarBefore()};
+const sessionStudentBefore=psPage;psPage=function(){return (sessionExportAuthorized()&&psQuickMode==='preskill'?sessionExportShortcut():'')+sessionStudentBefore()};
+const sessionReportsBefore=rep;rep=function(){if(!sessionExportAuthorized())return sessionReportsBefore();return '<div class="card top"><b>Quick CSV Exports</b><span class="sp"></span><button class="btn o" onclick="compactOpenView(\'sessionexport\')">Session Export</button>'+(codeavourRegAdmin()?'<button class="btn g" onclick="compactOpenView(\'registrationexport\')">Registration Export</button>':'')+'</div>'+scheduleExportPreviousReports()};
+const sessionDrawBefore=draw;draw=function(){
+ if(V==='sessionexport'&&U&&!U.mc){if(!compactAvailable(V)){V='dash';return shell()}compactLastView.reports=V;const host=document.getElementById('m');if(host)host.innerHTML=compactWorkspaceTabs()+sessionExportPage();return}
+ return sessionDrawBefore()
+};
+
+/* Optional competition team linking in the existing Team Management > Student Details panel. */
+function profileTeamCandidates(t){
+ return psList().filter(p=>!p.backout&&+p.trk===+t.trk&&gsBranchKey(p.br)===gsBranchKey(t.br)).slice().sort((a,b)=>String(a.name).localeCompare(String(b.name)))
+}
+function profileTeamAssignmentPanel(t){
+ if(!codeavourRegCanEdit(t))return '';
+ const eligible=profileTeamCandidates(t),selected=eligible.filter(p=>String(p.competitionTeamId||'')===String(t.id));
+ return `<div class="card" id="profileTeamAssignment"><div class="top"><h3>Competition Student Assignment</h3><span class="sp"></span><b>${selected.length} / 3 linked</b></div><p>Optional: choose up to three students from Student Management in the same track and reporting branch. These profiles prefill competition registration; the LMS roster and session history remain separate.</p><div class="tw"><table><thead><tr><th>Select</th><th>Student</th><th>Grade</th><th>Details</th><th>Assignment</th></tr></thead><tbody>${eligible.map(p=>{const current=profileTeam(p),mine=String(p.competitionTeamId||'')===String(t.id),other=current&&!mine;return `<tr><td><input type="checkbox" class="profile-team-check" value="${e(p.id)}" aria-label="Select ${e(p.name)}" ${mine?'checked':''} ${other?'disabled':''}></td><td>${e(p.name)}</td><td>${e(profileGrade(p.grade)||'—')}</td><td>${profileDetailMissing(p).length?'Incomplete':'Complete'}</td><td>${e(other?current.name:mine?'This team':'Available')}</td></tr>`}).join('')||'<tr><td colspan="5">Register student details first.</td></tr>'}</tbody></table></div><button class="btn o" data-team="${e(t.id)}" onclick="profileTeamAssignmentSave(this.dataset.team)">Save Competition Students</button></div>`
+}
+function profileTeamAssignmentSave(id){
+ const t=S.teams.find(x=>String(x.id)===String(id));if(!codeavourRegCanEdit(t))return toast('Not authorized');
+ const host=document.getElementById('profileTeamAssignment');if(!host)return;
+ const ids=[...host.querySelectorAll('.profile-team-check:checked')].map(x=>String(x.value)),unique=new Set(ids);
+ if(unique.size>3)return toast('Select a maximum of 3 competition students');
+ const eligible=profileTeamCandidates(t),chosen=eligible.filter(p=>unique.has(String(p.id)));
+ if(chosen.length!==unique.size||chosen.some(p=>profileTeam(p)&&String(p.competitionTeamId)!==String(t.id)))return toast('A selected student is no longer available');
+ if(chosen.some(p=>psQuickDraft.has(p.id)))return toast('Save student attendance changes first');
+ let n=0;
+ for(const p of eligible){const current=String(p.competitionTeamId||'')===String(t.id),wanted=unique.has(String(p.id));if(current!==wanted){p.competitionTeamId=wanted?t.id:'';p.profileUpdatedAt=opsStamp();p.profileUpdatedBy=U.n;n++}}
+ if(n)log('Competition student links updated: '+n,t.id);
+ draw();toast('Competition student assignments saved')
+}
+const profileTeamProfBefore=prof;prof=function(t){return profileTeamProfBefore(t)+(PT===omoStudentTab?profileTeamAssignmentPanel(t):'')};
 
 load();setTh(TH);(async()=>{if(CLOUD){if(!CODE)return codeUI();if(await cloudLoad()){await ensureHashes();loginUI();startPoll()}return}await ensureHashes();loginUI();initSync()})();
 </script></body></html>
